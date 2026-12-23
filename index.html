@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的世界足迹</title>
-<meta name="description" content="一张可以自己标记的旅行足迹地图：在世界、中国、省三级地图上标出去过和想去的国家、省份、城市和景点。">
+<meta name="description" content="标记去过和想去的地方，探索中国、马来西亚、新加坡、韩国、日本和澳大利亚的城市与景点。">
 <meta property="og:title" content="我的世界足迹 · 旅行足迹地图">
-<meta property="og:description" content="在世界、中国、省三级地图上标出去过和想去的国家、省份、城市和景点。">
+<meta property="og:description" content="标记去过和想去的地方，探索中国、马来西亚、新加坡、韩国、日本和澳大利亚的城市与景点。">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4.0-cities">
 </head>
 <body>
 <header class="wrap band top">
   <div class="ttl">
     <h1>我的世界足迹</h1>
-    <p>去过的地方涂成金色、插上小红旗，想去的地方先用蓝色斜纹占个位。点中国进入省份，点省份看城市和景点。</p>
+    <p>去过的地方涂成金色、插上小红旗，想去的地方先用蓝色斜纹占个位。</p>
     <p class="sites" id="sites" hidden></p>
   </div>
   <div class="stats" id="stats"></div>
@@ -35,11 +35,25 @@
     </div>
     <button class="btn login" id="loginBtn" type="button" hidden>登录编辑</button>
     <div class="search">
-      <input id="q" type="search" placeholder="搜国家、省、城市或景点，如 九寨沟" autocomplete="off" aria-label="搜索">
+      <input id="q" type="search" placeholder="搜国家、地区、城市或景点" autocomplete="off" aria-label="搜索">
       <ul id="sug" role="listbox" hidden></ul>
     </div>
   </div>
-  <p class="hint" id="hint"></p>
+  <div class="map-options">
+    <p class="hint" id="hint"></p>
+    <div id="cityTools" hidden>
+      <button type="button" id="priority" aria-pressed="false">地区名优先</button>
+      <select id="cityJump" aria-label="按城市名进入地图"></select>
+    </div>
+    <div class="sf" id="layers" role="group" aria-label="地图显示" hidden>
+      <button data-layer="city">城市 / 片区</button><button data-layer="spot" aria-pressed="true">景点</button>
+    </div>
+  </div>
+  <div class="atlas-key">
+    <span><i class="ring capital"></i>首都</span>
+    <span class="seat-key"><i class="ring"></i>省会 / 州府</span>
+    <span class="city-key"><i class="solid"></i>城市 / 片区</span>
+  </div>
   <div class="fig" id="fig">
     <svg id="map" role="img" aria-label="可标记的地图">
       <defs>
@@ -75,6 +89,7 @@
     <p class="sync" id="sync" data-s="init">正在读取足迹…</p>
     <button class="btn" id="ghBtn" hidden>连接 GitHub</button>
     <p class="about" id="about" hidden></p>
+    <small class="version">我的世界足迹 · v4.0</small>
   </div>
   <details class="bk">
     <summary>备份与恢复</summary>
@@ -128,6 +143,6 @@
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4.0-cities"></script>
 </body>
 </html>

@@ -1,0 +1,882 @@
+{"MY":{"n":"马来西亚","unit":"州和联邦直辖区","regions":[
+{"id":"s-00-my01","n":"柔佛州","en":"Johor","cc":"MY","places":[
+{"id":"s-00-my01c1","n":"新山","a":["Johor Bahru","柔佛巴鲁"],"lon":103.76,"lat":1.46,"spots":[
+{"id":"s-00-my01c1s1","n":"陈旭年文化街","lon":103.764,"lat":1.456},
+{"id":"s-00-my01c1s2","n":"苏丹阿布巴卡清真寺","lon":103.75,"lat":1.457}],"role":"seat","major":true},
+{"id":"s-00-my01c2","n":"依斯干达公主城","a":["Iskandar Puteri"],"lon":103.63,"lat":1.42,"spots":[
+{"id":"s-00-my01c2s1","n":"马来西亚乐高乐园","a":["Legoland"],"lon":103.628,"lat":1.427}]},
+{"id":"s-00-my01c3","n":"迪沙鲁","a":["Desaru"],"lon":104.26,"lat":1.55,"spots":[
+{"id":"s-00-my01c3s1","n":"迪沙鲁海滩","lon":104.269,"lat":1.547}]},
+{"id":"s-00-my01xbatupahat","n":"峇株巴辖","a":["Batu Pahat"],"lon":102.933,"lat":1.854,"spots":[]},
+{"id":"s-00-my01xmuar","n":"麻坡","a":["Muar"],"lon":102.57,"lat":2.045,"spots":[]},
+{"id":"s-00-my01xkluang","n":"居銮","a":["Kluang"],"lon":103.318,"lat":2.03,"spots":[]},
+{"id":"s-00-my01xpasirgudang","n":"巴西古当","a":["Pasir Gudang"],"lon":103.905,"lat":1.47,"spots":[]}]},
+{"id":"s-00-my02","n":"吉打","en":"Kedah","cc":"MY","places":[
+{"id":"s-00-my02c1","n":"兰卡威","a":["Langkawi","浮罗交怡"],"lon":99.79,"lat":6.326,"spots":[
+{"id":"s-00-my02c1s1","n":"天空之桥","lon":99.661,"lat":6.387},
+{"id":"s-00-my02c1s2","n":"珍南海滩","lon":99.728,"lat":6.294},
+{"id":"s-00-my02c1s3","n":"巨鹰广场","lon":99.851,"lat":6.308},
+{"id":"s-00-my02c1s4","n":"东方村","lon":99.671,"lat":6.371}],"major":true},
+{"id":"s-00-my02c2","n":"亚罗士打","a":["Alor Setar"],"lon":100.368,"lat":6.125,"spots":[
+{"id":"s-00-my02c2s1","n":"查希尔清真寺","lon":100.365,"lat":6.119}],"role":"seat"},
+{"id":"s-00-my02xsungaipetani","n":"双溪大年","a":["Sungai Petani"],"lon":100.49,"lat":5.65,"spots":[]},
+{"id":"s-00-my02xkulim","n":"居林","a":["Kulim"],"lon":100.56,"lat":5.37,"spots":[]}]},
+{"id":"s-00-my03","n":"吉兰丹","en":"Kelantan","cc":"MY","places":[
+{"id":"s-00-my03c1","n":"哥打巴鲁","a":["Kota Bharu"],"lon":102.24,"lat":6.13,"spots":[
+{"id":"s-00-my03c1s1","n":"西蒂卡迪嘉中央市场","lon":102.239,"lat":6.131}],"role":"seat"}]},
+{"id":"s-00-my04","n":"马六甲","en":"Melaka","cc":"MY","places":[
+{"id":"s-00-my04c1","n":"马六甲市","a":["Malacca"],"lon":102.25,"lat":2.195,"spots":[
+{"id":"s-00-my04c1s1","n":"荷兰红屋","lon":102.249,"lat":2.194},
+{"id":"s-00-my04c1s2","n":"鸡场街","lon":102.247,"lat":2.197},
+{"id":"s-00-my04c1s3","n":"圣保罗教堂","lon":102.249,"lat":2.192},
+{"id":"s-00-my04c1s4","n":"海峡清真寺","lon":102.249,"lat":2.179},
+{"id":"s-00-my04c1s5","n":"圣地亚哥古城门","lon":102.25,"lat":2.191}],"role":"seat","major":true}]},
+{"id":"s-00-my05","n":"森美兰","en":"Negeri Sembilan","cc":"MY","places":[
+{"id":"s-00-my05c1","n":"波德申","a":["Port Dickson"],"lon":101.8,"lat":2.52,"spots":[
+{"id":"s-00-my05c1s1","n":"直落甘望海滩","lon":101.857,"lat":2.451}]},
+{"id":"s-00-my05xseremban","n":"芙蓉","a":["Seremban"],"lon":101.938,"lat":2.725,"spots":[],"role":"seat"}]},
+{"id":"s-00-my06","n":"彭亨","en":"Pahang","cc":"MY","places":[
+{"id":"s-00-my06c1","n":"文冬","a":["Bentong"],"lon":101.91,"lat":3.52,"spots":[
+{"id":"s-00-my06c1s1","n":"云顶高原","a":["Genting Highlands"],"lon":101.794,"lat":3.423},
+{"id":"s-00-my06c1s2","n":"法国村","lon":101.84,"lat":3.404}]},
+{"id":"s-00-my06c2","n":"金马仑高原","a":["Cameron Highlands"],"lon":101.38,"lat":4.47,"spots":[
+{"id":"s-00-my06c2s1","n":"BOH茶园","lon":101.419,"lat":4.522},
+{"id":"s-00-my06c2s2","n":"仙人掌谷","lon":101.389,"lat":4.494}]},
+{"id":"s-00-my06c3","n":"刁曼岛","a":["Tioman"],"lon":104.16,"lat":2.82,"spots":[
+{"id":"s-00-my06c3s1","n":"朱阿拉海滩","lon":104.2,"lat":2.795}]},
+{"id":"s-00-my06xkuantan","n":"关丹","a":["Kuantan"],"lon":103.327,"lat":3.812,"spots":[],"role":"seat","major":true}]},
+{"id":"s-00-my07","n":"槟城","en":"Pulau Pinang","cc":"MY","places":[
+{"id":"s-00-my07c1","n":"乔治市","a":["George Town","槟城","Penang"],"lon":100.335,"lat":5.416,"spots":[
+{"id":"s-00-my07c1s1","n":"姓周桥","lon":100.341,"lat":5.412},
+{"id":"s-00-my07c1s2","n":"乔治市街头壁画","lon":100.339,"lat":5.415},
+{"id":"s-00-my07c1s3","n":"蓝屋","lon":100.335,"lat":5.422},
+{"id":"s-00-my07c1s4","n":"康华丽堡","lon":100.344,"lat":5.42}],"role":"seat","major":true},
+{"id":"s-00-my07c2","n":"升旗山一带","a":["Air Itam"],"lon":100.276,"lat":5.401,"spots":[
+{"id":"s-00-my07c2s1","n":"极乐寺","lon":100.273,"lat":5.4},
+{"id":"s-00-my07c2s2","n":"升旗山","a":["Penang Hill"],"lon":100.269,"lat":5.424}]},
+{"id":"s-00-my07xbutterworth","n":"北海","a":["Butterworth"],"lon":100.369,"lat":5.4,"spots":[]},
+{"id":"s-00-my07xbukitmertajam","n":"大山脚","a":["Bukit Mertajam"],"lon":100.46,"lat":5.365,"spots":[]}]},
+{"id":"s-00-my08","n":"霹雳州","en":"Perak","cc":"MY","places":[
+{"id":"s-00-my08c1","n":"怡保","a":["Ipoh"],"lon":101.08,"lat":4.59,"spots":[
+{"id":"s-00-my08c1s1","n":"二奶巷","lon":101.077,"lat":4.596},
+{"id":"s-00-my08c1s2","n":"霹雳洞","lon":101.097,"lat":4.64},
+{"id":"s-00-my08c1s3","n":"极乐洞","lon":101.13,"lat":4.557}],"role":"seat","major":true},
+{"id":"s-00-my08c2","n":"太平","a":["Taiping"],"lon":100.74,"lat":4.85,"spots":[
+{"id":"s-00-my08c2s1","n":"太平湖滨公园","lon":100.749,"lat":4.853}]},
+{"id":"s-00-my08xmanjung","n":"曼绒","a":["Manjung"],"lon":100.663,"lat":4.198,"spots":[]}]},
+{"id":"s-00-my09","n":"玻璃市","en":"Perlis","cc":"MY","places":[
+{"id":"s-00-my09c1","n":"加央","a":["Kangar"],"lon":100.2,"lat":6.44,"spots":[
+{"id":"s-00-my09c1s1","n":"暗窿洞","lon":100.205,"lat":6.647}],"role":"seat"}]},
+{"id":"s-00-my10","n":"雪兰莪","en":"Selangor","cc":"MY","places":[
+{"id":"s-00-my10c1","n":"鹅唛","a":["Gombak"],"lon":101.69,"lat":3.24,"spots":[
+{"id":"s-00-my10c1s1","n":"黑风洞","a":["Batu Caves"],"lon":101.684,"lat":3.238}]},
+{"id":"s-00-my10c2","n":"八打灵再也","a":["Petaling Jaya"],"lon":101.61,"lat":3.107,"spots":[
+{"id":"s-00-my10c2s1","n":"双威水上乐园","lon":101.606,"lat":3.07}],"major":true},
+{"id":"s-00-my10c3","n":"瓜拉雪兰莪","a":["Kuala Selangor"],"lon":101.25,"lat":3.34,"spots":[
+{"id":"s-00-my10c3s1","n":"萤火虫公园","lon":101.3,"lat":3.362},
+{"id":"s-00-my10c3s2","n":"皇家山","lon":101.245,"lat":3.342}]},
+{"id":"s-00-my10xshahalam","n":"莎阿南","a":["Shah Alam","沙亚南"],"lon":101.519,"lat":3.074,"spots":[],"role":"seat","major":true},
+{"id":"s-00-my10xklang","n":"巴生","a":["Klang"],"lon":101.45,"lat":3.043,"spots":[]},
+{"id":"s-00-my10xsubangjaya","n":"梳邦再也","a":["Subang Jaya"],"lon":101.59,"lat":3.05,"spots":[]},
+{"id":"s-00-my10xkajang","n":"加影","a":["Kajang"],"lon":101.79,"lat":2.993,"spots":[]},
+{"id":"s-00-my10xsepang","n":"雪邦","a":["Sepang"],"lon":101.75,"lat":2.69,"spots":[]}]},
+{"id":"s-00-my11","n":"登嘉楼","en":"Terengganu","cc":"MY","places":[
+{"id":"s-00-my11c1","n":"瓜拉登嘉楼","a":["Kuala Terengganu"],"lon":103.14,"lat":5.33,"spots":[
+{"id":"s-00-my11c1s1","n":"水晶清真寺","lon":103.12,"lat":5.322}],"role":"seat"},
+{"id":"s-00-my11c2","n":"热浪岛","a":["Redang"],"lon":103.01,"lat":5.77,"spots":[
+{"id":"s-00-my11c2s1","n":"长滩","lon":103.033,"lat":5.773}]},
+{"id":"s-00-my11c3","n":"停泊群岛","a":["Perhentian"],"lon":102.74,"lat":5.9,"spots":[
+{"id":"s-00-my11c3s1","n":"小停泊岛","lon":102.72,"lat":5.917}]}]},
+{"id":"s-00-my12","n":"沙巴","en":"Sabah","cc":"MY","places":[
+{"id":"s-00-my12c1","n":"亚庇","a":["Kota Kinabalu","哥打京那巴鲁"],"lon":116.073,"lat":5.98,"spots":[
+{"id":"s-00-my12c1s1","n":"丹绒亚路海滩","lon":116.046,"lat":5.947},
+{"id":"s-00-my12c1s2","n":"亚庇市立清真寺","a":["水上清真寺"],"lon":116.109,"lat":5.996},
+{"id":"s-00-my12c1s3","n":"加雅街","lon":116.076,"lat":5.984},
+{"id":"s-00-my12c1s4","n":"沙比岛","lon":116.006,"lat":6.008}],"role":"seat","major":true},
+{"id":"s-00-my12c2","n":"仙本那","a":["Semporna"],"lon":118.61,"lat":4.48,"spots":[
+{"id":"s-00-my12c2s1","n":"马布岛","lon":118.629,"lat":4.245},
+{"id":"s-00-my12c2s2","n":"西巴丹岛","lon":118.628,"lat":4.115},
+{"id":"s-00-my12c2s3","n":"卡帕莱","lon":118.683,"lat":4.218}],"major":true},
+{"id":"s-00-my12c3","n":"昆达山","a":["Kundasang"],"lon":116.575,"lat":5.988,"spots":[
+{"id":"s-00-my12c3s1","n":"京那巴鲁国家公园","a":["神山"],"lon":116.543,"lat":6.007}]},
+{"id":"s-00-my12c4","n":"山打根","a":["Sandakan"],"lon":118.116,"lat":5.84,"spots":[
+{"id":"s-00-my12c4s1","n":"西必洛人猿保育中心","lon":117.949,"lat":5.865}],"major":true},
+{"id":"s-00-my12xtawau","n":"斗湖","a":["Tawau"],"lon":117.89,"lat":4.25,"spots":[],"major":true},
+{"id":"s-00-my12xlahaddatu","n":"拿笃","a":["Lahad Datu"],"lon":118.33,"lat":5.025,"spots":[]}]},
+{"id":"s-00-my13","n":"砂拉越","en":"Sarawak","cc":"MY","places":[
+{"id":"s-00-my13c1","n":"古晋","a":["Kuching"],"lon":110.35,"lat":1.55,"spots":[
+{"id":"s-00-my13c1s1","n":"古晋河滨公园","lon":110.346,"lat":1.56},
+{"id":"s-00-my13c1s2","n":"砂拉越文化村","lon":110.317,"lat":1.751},
+{"id":"s-00-my13c1s3","n":"巴哥国家公园","lon":110.466,"lat":1.717}],"role":"seat","major":true},
+{"id":"s-00-my13c2","n":"姆鲁","a":["Mulu"],"lon":114.8,"lat":4.04,"spots":[
+{"id":"s-00-my13c2s1","n":"姆鲁山国家公园","lon":114.814,"lat":4.045}]},
+{"id":"s-00-my13xmiri","n":"美里","a":["Miri"],"lon":113.99,"lat":4.4,"spots":[],"major":true},
+{"id":"s-00-my13xsibu","n":"诗巫","a":["Sibu"],"lon":111.83,"lat":2.29,"spots":[]},
+{"id":"s-00-my13xbintulu","n":"民都鲁","a":["Bintulu"],"lon":113.04,"lat":3.17,"spots":[]}]},
+{"id":"s-00-my14","n":"吉隆坡","en":"Kuala Lumpur","cc":"MY","places":[
+{"id":"s-00-my14c1","n":"吉隆坡","a":["Kuala Lumpur","KL"],"lon":101.69,"lat":3.14,"spots":[
+{"id":"s-00-my14c1s1","n":"双子塔","a":["Petronas Twin Towers","双峰塔"],"lon":101.7117,"lat":3.1579},
+{"id":"s-00-my14c1s2","n":"独立广场","lon":101.693,"lat":3.149},
+{"id":"s-00-my14c1s3","n":"吉隆坡塔","a":["KL Tower"],"lon":101.703,"lat":3.153},
+{"id":"s-00-my14c1s4","n":"茨厂街","lon":101.697,"lat":3.145},
+{"id":"s-00-my14c1s5","n":"国家清真寺","lon":101.692,"lat":3.142},
+{"id":"s-00-my14c1s6","n":"阿罗街","lon":101.708,"lat":3.146}],"role":"capital"}]},
+{"id":"s-00-my15","n":"纳闽","en":"Labuan","cc":"MY","places":[
+{"id":"s-00-my15c1","n":"纳闽岛","a":["Labuan"],"lon":115.24,"lat":5.28,"spots":[
+{"id":"s-00-my15c1s1","n":"纳闽战争纪念公园","lon":115.262,"lat":5.278}]}]},
+{"id":"s-00-my16","n":"布城","en":"Putrajaya","cc":"MY","places":[
+{"id":"s-00-my16c1","n":"布城湖畔","a":["Putrajaya"],"lon":101.69,"lat":2.93,"spots":[
+{"id":"s-00-my16c1s1","n":"粉红清真寺","a":["布特拉清真寺"],"lon":101.689,"lat":2.936},
+{"id":"s-00-my16c1s2","n":"布城首相署","lon":101.693,"lat":2.939},
+{"id":"s-00-my16c1s3","n":"钢铁清真寺","lon":101.683,"lat":2.919}],"major":true}]}]},"SG":{"n":"新加坡","unit":"规划区","regions":[
+{"id":"s-00-sgcr","n":"中部","en":"CENTRAL REGION","cc":"SG","places":[
+{"id":"s-00-sgcrc1","n":"滨海湾","a":["Marina Bay"],"lon":103.855,"lat":1.284,"spots":[
+{"id":"s-00-sgcrc1s1","n":"鱼尾狮公园","a":["Merlion"],"lon":103.8545,"lat":1.2868},
+{"id":"s-00-sgcrc1s2","n":"滨海湾花园","a":["Gardens by the Bay"],"lon":103.864,"lat":1.2816},
+{"id":"s-00-sgcrc1s3","n":"金沙空中花园","a":["Marina Bay Sands"],"lon":103.861,"lat":1.2834},
+{"id":"s-00-sgcrc1s4","n":"艺术科学博物馆","lon":103.859,"lat":1.2863},
+{"id":"s-00-sgcrc1s5","n":"新加坡摩天观景轮","lon":103.863,"lat":1.2893},
+{"id":"s-00-sgcrc1s6","n":"滨海艺术中心","lon":103.855,"lat":1.2898}]},
+{"id":"s-00-sgcrc2","n":"圣淘沙","a":["Sentosa"],"lon":103.825,"lat":1.25,"spots":[
+{"id":"s-00-sgcrc2s1","n":"新加坡环球影城","a":["Universal Studios Singapore","USS"],"lon":103.8215,"lat":1.254},
+{"id":"s-00-sgcrc2s2","n":"新加坡海洋生态馆","a":["S.E.A.海洋馆","Singapore Oceanarium"],"lon":103.819,"lat":1.258},
+{"id":"s-00-sgcrc2s3","n":"巴拉湾海滩","lon":103.824,"lat":1.248},
+{"id":"s-00-sgcrc2s4","n":"西乐索海滩","lon":103.811,"lat":1.254}],"major":true},
+{"id":"s-00-sgcrc3","n":"牛车水","a":["Chinatown"],"lon":103.844,"lat":1.283,"spots":[
+{"id":"s-00-sgcrc3s1","n":"佛牙寺龙华院","lon":103.8443,"lat":1.2815},
+{"id":"s-00-sgcrc3s2","n":"麦士威熟食中心","lon":103.8455,"lat":1.2804},
+{"id":"s-00-sgcrc3s3","n":"马里安曼兴都庙","lon":103.845,"lat":1.2827}],"major":true},
+{"id":"s-00-sgcrc4","n":"新加坡河","a":["Singapore River"],"lon":103.846,"lat":1.29,"spots":[
+{"id":"s-00-sgcrc4s1","n":"克拉码头","a":["Clarke Quay"],"lon":103.846,"lat":1.29},
+{"id":"s-00-sgcrc4s2","n":"福康宁公园","lon":103.846,"lat":1.295},
+{"id":"s-00-sgcrc4s3","n":"新加坡国家美术馆","lon":103.851,"lat":1.29},
+{"id":"s-00-sgcrc4s4","n":"新加坡国家博物馆","lon":103.849,"lat":1.297},
+{"id":"s-00-sgcrc4s5","n":"老巴刹","lon":103.85,"lat":1.28}]},
+{"id":"s-00-sgcrc5","n":"甘榜格南","a":["Kampong Glam"],"lon":103.859,"lat":1.302,"spots":[
+{"id":"s-00-sgcrc5s1","n":"哈芝巷","lon":103.859,"lat":1.301},
+{"id":"s-00-sgcrc5s2","n":"苏丹回教堂","lon":103.859,"lat":1.303}]},
+{"id":"s-00-sgcrc6","n":"小印度","a":["Little India"],"lon":103.852,"lat":1.307,"spots":[
+{"id":"s-00-sgcrc6s1","n":"竹脚中心","lon":103.851,"lat":1.306},
+{"id":"s-00-sgcrc6s2","n":"维拉玛卡里雅曼兴都庙","lon":103.853,"lat":1.308}]},
+{"id":"s-00-sgcrc7","n":"乌节路","a":["Orchard Road"],"lon":103.833,"lat":1.304,"spots":[
+{"id":"s-00-sgcrc7s1","n":"ION乌节","lon":103.832,"lat":1.304},
+{"id":"s-00-sgcrc7s2","n":"新加坡植物园","lon":103.815,"lat":1.314}]},
+{"id":"s-00-sgcrc8","n":"加东","a":["Katong"],"lon":103.905,"lat":1.307,"spots":[
+{"id":"s-00-sgcrc8s1","n":"如切彩色娘惹屋","lon":103.902,"lat":1.309}]},
+{"id":"s-00-sgcrc9","n":"南部山脊","a":["Southern Ridges"],"lon":103.811,"lat":1.28,"spots":[
+{"id":"s-00-sgcrc9s1","n":"亨德森波浪桥","lon":103.805,"lat":1.276},
+{"id":"s-00-sgcrc9s2","n":"花柏山","lon":103.819,"lat":1.271}]},
+{"id":"s-00-sgcrc10","n":"西海岸","a":["West Coast"],"lon":103.76,"lat":1.3,"spots":[
+{"id":"s-00-sgcrc10s1","n":"西海岸公园","lon":103.765,"lat":1.292}]},
+{"id":"s-00-sgcrxtoapayoh","n":"大巴窑","a":["Toa Payoh"],"lon":103.846,"lat":1.334,"spots":[]},
+{"id":"s-00-sgcrxbishan","n":"碧山","a":["Bishan"],"lon":103.849,"lat":1.351,"spots":[]}],"city":{"n":"新加坡","lon":103.852,"lat":1.29,"role":"capital"}},
+{"id":"s-00-sger","n":"东部","en":"EAST REGION","cc":"SG","places":[
+{"id":"s-00-sgerc1","n":"樟宜","a":["Changi"],"lon":103.99,"lat":1.36,"spots":[
+{"id":"s-00-sgerc1s1","n":"星耀樟宜","a":["Jewel Changi Airport","雨漩涡"],"lon":103.989,"lat":1.36},
+{"id":"s-00-sgerc1s2","n":"樟宜海滩公园","lon":103.994,"lat":1.391}],"major":true},
+{"id":"s-00-sgerc2","n":"勿洛","a":["Bedok"],"lon":103.93,"lat":1.325,"spots":[
+{"id":"s-00-sgerc2s1","n":"东海岸公园","lon":103.926,"lat":1.306},
+{"id":"s-00-sgerc2s2","n":"勿洛蓄水池","lon":103.924,"lat":1.342}],"major":true},
+{"id":"s-00-sgerc3","n":"巴西立","a":["Pasir Ris"],"lon":103.95,"lat":1.374,"spots":[
+{"id":"s-00-sgerc3s1","n":"巴西立公园","lon":103.95,"lat":1.382}]},
+{"id":"s-00-sgerxtampines","n":"淡滨尼","a":["Tampines"],"lon":103.945,"lat":1.354,"spots":[],"major":true}]},
+{"id":"s-00-sgner","n":"东北部","en":"NORTH-EAST REGION","cc":"SG","places":[
+{"id":"s-00-sgnerc1","n":"榜鹅","a":["Punggol"],"lon":103.91,"lat":1.405,"spots":[
+{"id":"s-00-sgnerc1s1","n":"榜鹅水道公园","lon":103.904,"lat":1.411},
+{"id":"s-00-sgnerc1s2","n":"科尼岛","lon":103.922,"lat":1.409}],"major":true},
+{"id":"s-00-sgnerc2","n":"乌敏岛","a":["Pulau Ubin"],"lon":103.96,"lat":1.41,"spots":[
+{"id":"s-00-sgnerc2s1","n":"仄爪哇湿地","lon":103.991,"lat":1.41}]},
+{"id":"s-00-sgnerc3","n":"实龙岗","a":["Serangoon"],"lon":103.873,"lat":1.35,"spots":[
+{"id":"s-00-sgnerc3s1","n":"实龙岗花园","lon":103.866,"lat":1.364}]},
+{"id":"s-00-sgnerxangmokio","n":"宏茂桥","a":["Ang Mo Kio"],"lon":103.85,"lat":1.369,"spots":[]},
+{"id":"s-00-sgnerxhougang","n":"后港","a":["Hougang"],"lon":103.892,"lat":1.371,"spots":[]},
+{"id":"s-00-sgnerxsengkang","n":"盛港","a":["Sengkang"],"lon":103.895,"lat":1.391,"spots":[]}]},
+{"id":"s-00-sgnr","n":"北部","en":"NORTH REGION","cc":"SG","places":[
+{"id":"s-00-sgnrc1","n":"万礼","a":["Mandai"],"lon":103.79,"lat":1.41,"spots":[
+{"id":"s-00-sgnrc1s1","n":"新加坡动物园","lon":103.793,"lat":1.404},
+{"id":"s-00-sgnrc1s2","n":"夜间野生动物园","lon":103.788,"lat":1.403},
+{"id":"s-00-sgnrc1s3","n":"河川生态园","lon":103.792,"lat":1.405},
+{"id":"s-00-sgnrc1s4","n":"新加坡飞禽天堂","lon":103.782,"lat":1.406}],"major":true},
+{"id":"s-00-sgnrc2","n":"克兰芝","a":["Kranji"],"lon":103.75,"lat":1.43,"spots":[
+{"id":"s-00-sgnrc2s1","n":"双溪布洛湿地保护区","lon":103.729,"lat":1.446}]},
+{"id":"s-00-sgnrc3","n":"中央集水区","a":["Central Catchment"],"lon":103.806,"lat":1.36,"spots":[
+{"id":"s-00-sgnrc3s1","n":"麦里芝蓄水池","lon":103.827,"lat":1.342},
+{"id":"s-00-sgnrc3s2","n":"树梢吊桥","lon":103.811,"lat":1.36}]},
+{"id":"s-00-sgnrxwoodlands","n":"兀兰","a":["Woodlands"],"lon":103.786,"lat":1.437,"spots":[],"major":true},
+{"id":"s-00-sgnrxyishun","n":"义顺","a":["Yishun"],"lon":103.835,"lat":1.43,"spots":[]},
+{"id":"s-00-sgnrxsembawang","n":"三巴旺","a":["Sembawang"],"lon":103.82,"lat":1.449,"spots":[]}]},
+{"id":"s-00-sgwr","n":"西部","en":"WEST REGION","cc":"SG","places":[
+{"id":"s-00-sgwrc1","n":"裕廊","a":["Jurong"],"lon":103.74,"lat":1.334,"spots":[
+{"id":"s-00-sgwrc1s1","n":"裕廊湖花园","lon":103.728,"lat":1.338},
+{"id":"s-00-sgwrc1s2","n":"新加坡科学中心","lon":103.736,"lat":1.333}],"major":true},
+{"id":"s-00-sgwrc2","n":"武吉巴督","a":["Bukit Batok"],"lon":103.75,"lat":1.35,"spots":[
+{"id":"s-00-sgwrc2s1","n":"小桂林","lon":103.755,"lat":1.357}]},
+{"id":"s-00-sgwrxchoachukang","n":"蔡厝港","a":["Choa Chu Kang"],"lon":103.744,"lat":1.385,"spots":[]},
+{"id":"s-00-sgwrxbukitpanjang","n":"武吉班让","a":["Bukit Panjang"],"lon":103.765,"lat":1.377,"spots":[]},
+{"id":"s-00-sgwrxclementi","n":"金文泰","a":["Clementi"],"lon":103.765,"lat":1.315,"spots":[]}]}]},"KR":{"n":"韩国","unit":"市和道","regions":[
+{"id":"s-00-kr11","n":"首尔","en":"Seoul","cc":"KR","places":[
+{"id":"s-00-kr11c1","n":"钟路区","a":["Jongno"],"lon":126.979,"lat":37.573,"spots":[
+{"id":"s-00-kr11c1s1","n":"景福宫","a":["Gyeongbokgung"],"lon":126.977,"lat":37.579},
+{"id":"s-00-kr11c1s2","n":"北村韩屋村","lon":126.985,"lat":37.583},
+{"id":"s-00-kr11c1s3","n":"昌德宫","lon":126.991,"lat":37.579},
+{"id":"s-00-kr11c1s4","n":"仁寺洞","lon":126.986,"lat":37.574},
+{"id":"s-00-kr11c1s5","n":"广藏市场","lon":126.999,"lat":37.57},
+{"id":"s-00-kr11c1s6","n":"光化门广场","lon":126.977,"lat":37.572}]},
+{"id":"s-00-kr11c2","n":"明洞","a":["Myeongdong"],"lon":126.985,"lat":37.561,"spots":[
+{"id":"s-00-kr11c2s1","n":"明洞圣堂","lon":126.987,"lat":37.563},
+{"id":"s-00-kr11c2s2","n":"南大门市场","lon":126.977,"lat":37.56},
+{"id":"s-00-kr11c2s3","n":"东大门设计广场","a":["DDP"],"lon":127.01,"lat":37.566}]},
+{"id":"s-00-kr11c3","n":"龙山区","a":["Yongsan"],"lon":126.99,"lat":37.534,"spots":[
+{"id":"s-00-kr11c3s1","n":"N首尔塔","a":["南山塔","N Seoul Tower"],"lon":126.988,"lat":37.551},
+{"id":"s-00-kr11c3s2","n":"梨泰院","lon":126.994,"lat":37.534},
+{"id":"s-00-kr11c3s3","n":"韩国国立中央博物馆","lon":126.98,"lat":37.524}]},
+{"id":"s-00-kr11c4","n":"麻浦区","a":["Mapo"],"lon":126.91,"lat":37.56,"spots":[
+{"id":"s-00-kr11c4s1","n":"弘大步行街","a":["弘益大学"],"lon":126.924,"lat":37.555},
+{"id":"s-00-kr11c4s2","n":"延南洞","lon":126.924,"lat":37.563}]},
+{"id":"s-00-kr11c5","n":"江南区","a":["Gangnam"],"lon":127.048,"lat":37.516,"spots":[
+{"id":"s-00-kr11c5s1","n":"星空图书馆","a":["COEX"],"lon":127.059,"lat":37.51},
+{"id":"s-00-kr11c5s2","n":"奉恩寺","lon":127.057,"lat":37.515}]},
+{"id":"s-00-kr11c6","n":"松坡区","a":["Songpa"],"lon":127.108,"lat":37.514,"spots":[
+{"id":"s-00-kr11c6s1","n":"乐天世界","a":["Lotte World"],"lon":127.098,"lat":37.511},
+{"id":"s-00-kr11c6s2","n":"乐天世界塔","lon":127.102,"lat":37.513}]},
+{"id":"s-00-kr11c7","n":"城东区","a":["Seongdong"],"lon":127.038,"lat":37.56,"spots":[
+{"id":"s-00-kr11c7s1","n":"圣水洞","lon":127.055,"lat":37.544},
+{"id":"s-00-kr11c7s2","n":"首尔林","lon":127.037,"lat":37.544}]}],"city":{"n":"首尔","lon":126.978,"lat":37.566,"role":"capital"}},
+{"id":"s-00-kr26","n":"釜山","en":"Busan","cc":"KR","places":[
+{"id":"s-00-kr26c1","n":"海云台","a":["Haeundae"],"lon":129.16,"lat":35.16,"spots":[
+{"id":"s-00-kr26c1s1","n":"海云台海水浴场","lon":129.16,"lat":35.158},
+{"id":"s-00-kr26c1s2","n":"海云台蓝线公园","a":["胶囊小火车"],"lon":129.17,"lat":35.16},
+{"id":"s-00-kr26c1s3","n":"冬柏岛","lon":129.152,"lat":35.154}]},
+{"id":"s-00-kr26c2","n":"釜山中区","a":["Nampo"],"lon":129.03,"lat":35.1,"spots":[
+{"id":"s-00-kr26c2s1","n":"札嘎其市场","lon":129.031,"lat":35.097},
+{"id":"s-00-kr26c2s2","n":"龙头山公园","lon":129.033,"lat":35.101},
+{"id":"s-00-kr26c2s3","n":"BIFF广场","lon":129.029,"lat":35.098}]},
+{"id":"s-00-kr26c3","n":"沙下区","a":["Saha"],"lon":128.98,"lat":35.1,"spots":[
+{"id":"s-00-kr26c3s1","n":"甘川文化村","lon":129.01,"lat":35.098}]},
+{"id":"s-00-kr26c4","n":"水营区","a":["Suyeong"],"lon":129.114,"lat":35.15,"spots":[
+{"id":"s-00-kr26c4s1","n":"广安里海水浴场","lon":129.118,"lat":35.153}]},
+{"id":"s-00-kr26c5","n":"机张郡","a":["Gijang"],"lon":129.22,"lat":35.24,"spots":[
+{"id":"s-00-kr26c5s1","n":"海东龙宫寺","lon":129.223,"lat":35.188}]}],"city":{"n":"釜山","lon":129.076,"lat":35.18,"role":"city"}},
+{"id":"s-00-kr27","n":"大邱","en":"Daegu","cc":"KR","places":[
+{"id":"s-00-kr27c1","n":"大邱中区","a":["Daegu"],"lon":128.6,"lat":35.87,"spots":[
+{"id":"s-00-kr27c1s1","n":"西门市场","lon":128.58,"lat":35.869},
+{"id":"s-00-kr27c1s2","n":"金光石街","lon":128.606,"lat":35.86}]}],"city":{"n":"大邱","lon":128.601,"lat":35.871,"role":"city"}},
+{"id":"s-00-kr28","n":"仁川","en":"Incheon","cc":"KR","places":[
+{"id":"s-00-kr28c1","n":"仁川中区","a":["Incheon"],"lon":126.62,"lat":37.47,"spots":[
+{"id":"s-00-kr28c1s1","n":"仁川唐人街","lon":126.619,"lat":37.476},
+{"id":"s-00-kr28c1s2","n":"月尾岛","lon":126.599,"lat":37.473},
+{"id":"s-00-kr28c1s3","n":"仁川国际机场","lon":126.45,"lat":37.46}]},
+{"id":"s-00-kr28c2","n":"松岛","a":["Songdo"],"lon":126.64,"lat":37.39,"spots":[
+{"id":"s-00-kr28c2s1","n":"松岛中央公园","lon":126.637,"lat":37.393}]}],"city":{"n":"仁川","lon":126.705,"lat":37.456,"role":"city"}},
+{"id":"s-00-kr29","n":"光州","en":"Gwangju","cc":"KR","places":[
+{"id":"s-00-kr29c1","n":"光州东区","a":["Gwangju"],"lon":126.92,"lat":35.15,"spots":[
+{"id":"s-00-kr29c1s1","n":"国立亚洲文化殿堂","lon":126.92,"lat":35.146}]}],"city":{"n":"光州","lon":126.852,"lat":35.16,"role":"city"}},
+{"id":"s-00-kr30","n":"大田","en":"Daejeon","cc":"KR","places":[
+{"id":"s-00-kr30c1","n":"大田西区","a":["Daejeon"],"lon":127.38,"lat":36.35,"spots":[
+{"id":"s-00-kr30c1s1","n":"韩巴树木园","lon":127.388,"lat":36.367}]}],"city":{"n":"大田","lon":127.385,"lat":36.351,"role":"city"}},
+{"id":"s-00-kr31","n":"蔚山","en":"Ulsan","cc":"KR","places":[
+{"id":"s-00-kr31c1","n":"蔚山南区","a":["Ulsan"],"lon":129.33,"lat":35.54,"spots":[
+{"id":"s-00-kr31c1s1","n":"蔚山大公园","lon":129.29,"lat":35.532}]}],"city":{"n":"蔚山","lon":129.31,"lat":35.539,"role":"city"}},
+{"id":"s-00-kr41","n":"京畿道","en":"Gyeonggi","cc":"KR","places":[
+{"id":"s-00-kr41c1","n":"水原","a":["Suwon"],"lon":127.03,"lat":37.26,"spots":[
+{"id":"s-00-kr41c1s1","n":"水原华城","lon":127.014,"lat":37.287},
+{"id":"s-00-kr41c1s2","n":"华城行宫","lon":127.014,"lat":37.282}],"role":"seat","major":true},
+{"id":"s-00-kr41c2","n":"龙仁","a":["Yongin"],"lon":127.18,"lat":37.24,"spots":[
+{"id":"s-00-kr41c2s1","n":"爱宝乐园","a":["Everland"],"lon":127.203,"lat":37.294},
+{"id":"s-00-kr41c2s2","n":"韩国民俗村","lon":127.119,"lat":37.259}],"major":true},
+{"id":"s-00-kr41c3","n":"坡州","a":["Paju"],"lon":126.78,"lat":37.76,"spots":[
+{"id":"s-00-kr41c3s1","n":"临津阁","lon":126.741,"lat":37.89}]},
+{"id":"s-00-kr41c4","n":"加平","a":["Gapyeong"],"lon":127.51,"lat":37.83,"spots":[
+{"id":"s-00-kr41c4s1","n":"小法兰西村","lon":127.49,"lat":37.714},
+{"id":"s-00-kr41c4s2","n":"晨静树木园","lon":127.352,"lat":37.744}]},
+{"id":"s-00-kr41xseongnam","n":"城南","a":["Seongnam"],"lon":127.137,"lat":37.42,"spots":[]},
+{"id":"s-00-kr41xgoyang","n":"高阳","a":["Goyang"],"lon":126.832,"lat":37.658,"spots":[],"major":true},
+{"id":"s-00-kr41xansan","n":"安山","a":["Ansan"],"lon":126.831,"lat":37.322,"spots":[]},
+{"id":"s-00-kr41xbucheon","n":"富川","a":["Bucheon"],"lon":126.766,"lat":37.503,"spots":[]},
+{"id":"s-00-kr41xanyang","n":"安养","a":["Anyang"],"lon":126.957,"lat":37.394,"spots":[]},
+{"id":"s-00-kr41xhwaseong","n":"华城","a":["Hwaseong"],"lon":126.831,"lat":37.2,"spots":[]},
+{"id":"s-00-kr41xpyeongtaek","n":"平泽","a":["Pyeongtaek"],"lon":127.113,"lat":36.99,"spots":[]},
+{"id":"s-00-kr41xnamyangju","n":"南杨州","a":["Namyangju"],"lon":127.216,"lat":37.636,"spots":[]},
+{"id":"s-00-kr41xuijeongbu","n":"议政府","a":["Uijeongbu"],"lon":127.034,"lat":37.738,"spots":[]},
+{"id":"s-00-kr41xsiheung","n":"始兴","a":["Siheung"],"lon":126.803,"lat":37.38,"spots":[]},
+{"id":"s-00-kr41xgimpo","n":"金浦","a":["Gimpo"],"lon":126.715,"lat":37.615,"spots":[]},
+{"id":"s-00-kr41xgwangmyeong","n":"广明","a":["Gwangmyeong"],"lon":126.865,"lat":37.478,"spots":[]},
+{"id":"s-00-kr41xhanam","n":"河南市","a":["Hanam"],"lon":127.215,"lat":37.54,"spots":[]},
+{"id":"s-00-kr41xgwangjusi","n":"广州市","a":["Gwangju-si","京畿广州"],"lon":127.255,"lat":37.429,"spots":[]}]},
+{"id":"s-00-kr42","n":"江原特别自治道","en":"Gangwon","cc":"KR","places":[
+{"id":"s-00-kr42c1","n":"春川","a":["Chuncheon"],"lon":127.73,"lat":37.88,"spots":[
+{"id":"s-00-kr42c1s1","n":"南怡岛","lon":127.525,"lat":37.791},
+{"id":"s-00-kr42c1s2","n":"韩国乐高乐园","lon":127.697,"lat":37.884}],"role":"seat","major":true},
+{"id":"s-00-kr42c2","n":"江陵","a":["Gangneung"],"lon":128.9,"lat":37.75,"spots":[
+{"id":"s-00-kr42c2s1","n":"镜浦海边","lon":128.909,"lat":37.805},
+{"id":"s-00-kr42c2s2","n":"安木海边","lon":128.948,"lat":37.772}],"major":true},
+{"id":"s-00-kr42c3","n":"束草","a":["Sokcho"],"lon":128.59,"lat":38.21,"spots":[
+{"id":"s-00-kr42c3s1","n":"雪岳山国立公园","lon":128.488,"lat":38.173}]},
+{"id":"s-00-kr42xwonju","n":"原州","a":["Wonju"],"lon":127.92,"lat":37.34,"spots":[]}]},
+{"id":"s-00-kr43","n":"忠清北道","en":"North Chungcheong","cc":"KR","places":[
+{"id":"s-00-kr43c1","n":"丹阳","a":["Danyang"],"lon":128.36,"lat":36.98,"spots":[
+{"id":"s-00-kr43c1s1","n":"岛潭三峰","lon":128.344,"lat":37}]},
+{"id":"s-00-kr43xcheongju","n":"清州","a":["Cheongju"],"lon":127.49,"lat":36.64,"spots":[],"role":"seat","major":true},
+{"id":"s-00-kr43xchungju","n":"忠州","a":["Chungju"],"lon":127.93,"lat":36.99,"spots":[]}]},
+{"id":"s-00-kr44","n":"忠清南道","en":"South Chungcheong","cc":"KR","places":[
+{"id":"s-00-kr44c1","n":"公州","a":["Gongju"],"lon":127.12,"lat":36.45,"spots":[
+{"id":"s-00-kr44c1s1","n":"公山城","lon":127.127,"lat":36.466}]},
+{"id":"s-00-kr44c2","n":"扶余","a":["Buyeo"],"lon":126.91,"lat":36.28,"spots":[
+{"id":"s-00-kr44c2s1","n":"定林寺址","lon":126.914,"lat":36.279}]},
+{"id":"s-00-kr44xhongseong","n":"洪城","a":["Hongseong","内浦新城"],"lon":126.673,"lat":36.659,"spots":[],"role":"seat"},
+{"id":"s-00-kr44xcheonan","n":"天安","a":["Cheonan"],"lon":127.114,"lat":36.815,"spots":[]},
+{"id":"s-00-kr44xasan","n":"牙山","a":["Asan"],"lon":127.002,"lat":36.79,"spots":[]}]},
+{"id":"s-00-kr45","n":"全北特别自治道","en":"North Jeolla","cc":"KR","places":[
+{"id":"s-00-kr45c1","n":"全州","a":["Jeonju"],"lon":127.15,"lat":35.82,"spots":[
+{"id":"s-00-kr45c1s1","n":"全州韩屋村","lon":127.153,"lat":35.815},
+{"id":"s-00-kr45c1s2","n":"殿洞圣堂","lon":127.149,"lat":35.813},
+{"id":"s-00-kr45c1s3","n":"庆基殿","lon":127.149,"lat":35.816}],"role":"seat","major":true},
+{"id":"s-00-kr45xgunsan","n":"群山","a":["Gunsan"],"lon":126.737,"lat":35.967,"spots":[]},
+{"id":"s-00-kr45xiksan","n":"益山","a":["Iksan"],"lon":126.957,"lat":35.948,"spots":[]}]},
+{"id":"s-00-kr46","n":"全罗南道","en":"South Jeolla","cc":"KR","places":[
+{"id":"s-00-kr46c1","n":"丽水","a":["Yeosu"],"lon":127.66,"lat":34.76,"spots":[
+{"id":"s-00-kr46c1s1","n":"梧桐岛","lon":127.766,"lat":34.744},
+{"id":"s-00-kr46c1s2","n":"丽水海上缆车","lon":127.74,"lat":34.731}]},
+{"id":"s-00-kr46c2","n":"顺天","a":["Suncheon"],"lon":127.49,"lat":34.95,"spots":[
+{"id":"s-00-kr46c2s1","n":"顺天湾湿地","lon":127.51,"lat":34.885}]},
+{"id":"s-00-kr46xmuan","n":"务安","a":["Muan","南岳新城"],"lon":126.463,"lat":34.816,"spots":[],"role":"seat"},
+{"id":"s-00-kr46xmokpo","n":"木浦","a":["Mokpo"],"lon":126.392,"lat":34.811,"spots":[]}]},
+{"id":"s-00-kr47","n":"庆尚北道","en":"North Gyeongsang","cc":"KR","places":[
+{"id":"s-00-kr47c1","n":"庆州","a":["Gyeongju"],"lon":129.22,"lat":35.85,"spots":[
+{"id":"s-00-kr47c1s1","n":"佛国寺","lon":129.332,"lat":35.79},
+{"id":"s-00-kr47c1s2","n":"瞻星台","lon":129.219,"lat":35.835},
+{"id":"s-00-kr47c1s3","n":"东宫与月池","lon":129.226,"lat":35.835},
+{"id":"s-00-kr47c1s4","n":"大陵苑","lon":129.212,"lat":35.838}],"major":true},
+{"id":"s-00-kr47c2","n":"安东","a":["Andong"],"lon":128.73,"lat":36.57,"spots":[
+{"id":"s-00-kr47c2s1","n":"河回村","lon":128.519,"lat":36.539}],"role":"seat"},
+{"id":"s-00-kr47xpohang","n":"浦项","a":["Pohang"],"lon":129.343,"lat":36.02,"spots":[],"major":true},
+{"id":"s-00-kr47xgumi","n":"龟尾","a":["Gumi"],"lon":128.345,"lat":36.12,"spots":[]},
+{"id":"s-00-kr47xgyeongsan","n":"庆山","a":["Gyeongsan"],"lon":128.74,"lat":35.825,"spots":[]}]},
+{"id":"s-00-kr48","n":"庆尚南道","en":"South Gyeongsang","cc":"KR","places":[
+{"id":"s-00-kr48c1","n":"统营","a":["Tongyeong"],"lon":128.43,"lat":34.85,"spots":[
+{"id":"s-00-kr48c1s1","n":"东崖壁画村","lon":128.427,"lat":34.846}]},
+{"id":"s-00-kr48c2","n":"昌原","a":["Changwon"],"lon":128.68,"lat":35.23,"spots":[
+{"id":"s-00-kr48c2s1","n":"镇海余佐川","lon":128.662,"lat":35.159}],"role":"seat","major":true},
+{"id":"s-00-kr48xjinju","n":"晋州","a":["Jinju"],"lon":128.108,"lat":35.18,"spots":[]},
+{"id":"s-00-kr48xgimhae","n":"金海","a":["Gimhae"],"lon":128.89,"lat":35.23,"spots":[]},
+{"id":"s-00-kr48xyangsan","n":"梁山","a":["Yangsan"],"lon":129.037,"lat":35.335,"spots":[]},
+{"id":"s-00-kr48xgeoje","n":"巨济","a":["Geoje"],"lon":128.622,"lat":34.88,"spots":[]}]},
+{"id":"s-00-kr49","n":"济州岛","en":"Jeju","cc":"KR","places":[
+{"id":"s-00-kr49c1","n":"济州市","a":["Jeju City"],"lon":126.53,"lat":33.5,"spots":[
+{"id":"s-00-kr49c1s1","n":"东门市场","lon":126.528,"lat":33.512},
+{"id":"s-00-kr49c1s2","n":"龙头岩","lon":126.511,"lat":33.516},
+{"id":"s-00-kr49c1s3","n":"涯月海岸","lon":126.31,"lat":33.464},
+{"id":"s-00-kr49c1s4","n":"咸德海水浴场","lon":126.669,"lat":33.543},
+{"id":"s-00-kr49c1s5","n":"牛岛","lon":126.953,"lat":33.505},
+{"id":"s-00-kr49c1s6","n":"汉拿山","lon":126.533,"lat":33.362}],"role":"seat","major":true},
+{"id":"s-00-kr49c2","n":"西归浦","a":["Seogwipo"],"lon":126.56,"lat":33.25,"spots":[
+{"id":"s-00-kr49c2s1","n":"城山日出峰","lon":126.942,"lat":33.459},
+{"id":"s-00-kr49c2s2","n":"涉地可支","lon":126.928,"lat":33.424},
+{"id":"s-00-kr49c2s3","n":"柱状节理带","lon":126.426,"lat":33.238},
+{"id":"s-00-kr49c2s4","n":"天地渊瀑布","lon":126.554,"lat":33.247},
+{"id":"s-00-kr49c2s5","n":"正房瀑布","lon":126.572,"lat":33.245},
+{"id":"s-00-kr49c2s6","n":"橘子博物馆","lon":126.607,"lat":33.271}],"major":true}]},
+{"id":"s-00-kr50","n":"世宗","en":"Sejong","cc":"KR","places":[
+{"id":"s-00-kr50c1","n":"世宗市中心","a":["Sejong"],"lon":127.26,"lat":36.5,"spots":[
+{"id":"s-00-kr50c1s1","n":"世宗湖水公园","lon":127.269,"lat":36.499}]}],"city":{"n":"世宗","lon":127.29,"lat":36.48,"role":"city"}}]},"JP":{"n":"日本","unit":"都道府县","regions":[
+{"id":"s-00-jp01","n":"北海道","en":"Hokkaido","cc":"JP","places":[
+{"id":"s-00-jp01c1","n":"札幌","a":["Sapporo"],"lon":141.35,"lat":43.06,"spots":[
+{"id":"s-00-jp01c1s1","n":"大通公园","lon":141.349,"lat":43.06},
+{"id":"s-00-jp01c1s2","n":"白色恋人公园","lon":141.271,"lat":43.089},
+{"id":"s-00-jp01c1s3","n":"札幌电视塔","lon":141.356,"lat":43.062},
+{"id":"s-00-jp01c1s4","n":"藻岩山","lon":141.322,"lat":43.023}],"role":"seat","major":true},
+{"id":"s-00-jp01c2","n":"小樽","a":["Otaru"],"lon":141,"lat":43.19,"spots":[
+{"id":"s-00-jp01c2s1","n":"小樽运河","lon":141.003,"lat":43.2},
+{"id":"s-00-jp01c2s2","n":"小樽音乐盒堂","lon":141.008,"lat":43.19}]},
+{"id":"s-00-jp01c3","n":"函馆","a":["Hakodate"],"lon":140.73,"lat":41.77,"spots":[
+{"id":"s-00-jp01c3s1","n":"函馆山","lon":140.704,"lat":41.759},
+{"id":"s-00-jp01c3s2","n":"五棱郭","lon":140.757,"lat":41.797}],"major":true},
+{"id":"s-00-jp01c4","n":"富良野","a":["Furano"],"lon":142.38,"lat":43.34,"spots":[
+{"id":"s-00-jp01c4s1","n":"富田农场","lon":142.428,"lat":43.419}]},
+{"id":"s-00-jp01c5","n":"美瑛","a":["Biei"],"lon":142.47,"lat":43.59,"spots":[
+{"id":"s-00-jp01c5s1","n":"白金青池","lon":142.614,"lat":43.494},
+{"id":"s-00-jp01c5s2","n":"四季彩之丘","lon":142.465,"lat":43.529}]},
+{"id":"s-00-jp01c6","n":"旭川","a":["Asahikawa"],"lon":142.36,"lat":43.77,"spots":[
+{"id":"s-00-jp01c6s1","n":"旭山动物园","lon":142.48,"lat":43.768}],"major":true},
+{"id":"s-00-jp01c7","n":"登别","a":["Noboribetsu"],"lon":141.1,"lat":42.49,"spots":[
+{"id":"s-00-jp01c7s1","n":"登别地狱谷","lon":141.148,"lat":42.498}]},
+{"id":"s-00-jp01xkushiro","n":"钏路","a":["Kushiro"],"lon":144.38,"lat":42.98,"spots":[]},
+{"id":"s-00-jp01xobihiro","n":"带广","a":["Obihiro"],"lon":143.2,"lat":42.92,"spots":[]},
+{"id":"s-00-jp01xtomakomai","n":"苫小牧","a":["Tomakomai"],"lon":141.605,"lat":42.635,"spots":[]}]},
+{"id":"s-00-jp02","n":"青森县","en":"Aomori","cc":"JP","places":[
+{"id":"s-00-jp02c1","n":"弘前","a":["Hirosaki"],"lon":140.47,"lat":40.6,"spots":[
+{"id":"s-00-jp02c1s1","n":"弘前城","lon":140.464,"lat":40.607}]},
+{"id":"s-00-jp02c2","n":"十和田","a":["Towada"],"lon":141.21,"lat":40.61,"spots":[
+{"id":"s-00-jp02c2s1","n":"奥入濑溪流","lon":140.994,"lat":40.534}]},
+{"id":"s-00-jp02xaomori","n":"青森","a":["Aomori"],"lon":140.747,"lat":40.824,"spots":[],"role":"seat"},
+{"id":"s-00-jp02xhachinohe","n":"八户","a":["Hachinohe"],"lon":141.49,"lat":40.51,"spots":[]}]},
+{"id":"s-00-jp03","n":"岩手县","en":"Iwate","cc":"JP","places":[
+{"id":"s-00-jp03c1","n":"平泉","a":["Hiraizumi"],"lon":141.11,"lat":38.99,"spots":[
+{"id":"s-00-jp03c1s1","n":"中尊寺","lon":141.1,"lat":39.001}]},
+{"id":"s-00-jp03xmorioka","n":"盛冈","a":["Morioka"],"lon":141.154,"lat":39.7,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp04","n":"宫城县","en":"Miyagi","cc":"JP","places":[
+{"id":"s-00-jp04c1","n":"仙台","a":["Sendai"],"lon":140.87,"lat":38.27,"spots":[
+{"id":"s-00-jp04c1s1","n":"仙台城迹","lon":140.856,"lat":38.252},
+{"id":"s-00-jp04c1s2","n":"瑞凤殿","lon":140.865,"lat":38.25}],"role":"seat","major":true},
+{"id":"s-00-jp04c2","n":"松岛町","a":["Matsushima"],"lon":141.06,"lat":38.38,"spots":[
+{"id":"s-00-jp04c2s1","n":"松岛湾","lon":141.064,"lat":38.369}]}]},
+{"id":"s-00-jp05","n":"秋田县","en":"Akita","cc":"JP","places":[
+{"id":"s-00-jp05c1","n":"仙北","a":["Semboku"],"lon":140.72,"lat":39.7,"spots":[
+{"id":"s-00-jp05c1s1","n":"角馆武家屋敷","lon":140.564,"lat":39.597},
+{"id":"s-00-jp05c1s2","n":"田泽湖","lon":140.661,"lat":39.727}]},
+{"id":"s-00-jp05xakita","n":"秋田","a":["Akita"],"lon":140.103,"lat":39.72,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp06","n":"山形县","en":"Yamagata","cc":"JP","places":[
+{"id":"s-00-jp06c1","n":"尾花泽","a":["Obanazawa"],"lon":140.405,"lat":38.6,"spots":[
+{"id":"s-00-jp06c1s1","n":"银山温泉","a":["Ginzan Onsen"],"lon":140.531,"lat":38.57}]},
+{"id":"s-00-jp06c2","n":"山形市","a":["Yamagata"],"lon":140.34,"lat":38.25,"spots":[
+{"id":"s-00-jp06c2s1","n":"藏王温泉","lon":140.396,"lat":38.166}],"role":"seat"}]},
+{"id":"s-00-jp07","n":"福岛县","en":"Fukushima","cc":"JP","places":[
+{"id":"s-00-jp07c1","n":"会津若松","a":["Aizuwakamatsu"],"lon":139.93,"lat":37.49,"spots":[
+{"id":"s-00-jp07c1s1","n":"鹤城","lon":139.93,"lat":37.487}]},
+{"id":"s-00-jp07xfukushima","n":"福岛","a":["Fukushima"],"lon":140.475,"lat":37.76,"spots":[],"role":"seat"},
+{"id":"s-00-jp07xkoriyama","n":"郡山","a":["Koriyama"],"lon":140.38,"lat":37.4,"spots":[]},
+{"id":"s-00-jp07xiwaki","n":"磐城","a":["Iwaki"],"lon":140.89,"lat":37.05,"spots":[]}]},
+{"id":"s-00-jp08","n":"茨城县","en":"Ibaraki","cc":"JP","places":[
+{"id":"s-00-jp08c1","n":"常陆那珂","a":["Hitachinaka"],"lon":140.54,"lat":36.4,"spots":[
+{"id":"s-00-jp08c1s1","n":"国营常陆海滨公园","lon":140.6,"lat":36.405}]},
+{"id":"s-00-jp08xmito","n":"水户","a":["Mito"],"lon":140.471,"lat":36.366,"spots":[],"role":"seat"},
+{"id":"s-00-jp08xtsukuba","n":"筑波","a":["Tsukuba"],"lon":140.08,"lat":36.084,"spots":[]}]},
+{"id":"s-00-jp09","n":"栃木县","en":"Tochigi","cc":"JP","places":[
+{"id":"s-00-jp09c1","n":"日光","a":["Nikko"],"lon":139.6,"lat":36.75,"spots":[
+{"id":"s-00-jp09c1s1","n":"日光东照宫","lon":139.598,"lat":36.758},
+{"id":"s-00-jp09c1s2","n":"华严瀑布","lon":139.503,"lat":36.738}]},
+{"id":"s-00-jp09xutsunomiya","n":"宇都宫","a":["Utsunomiya"],"lon":139.883,"lat":36.556,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp10","n":"群马县","en":"Gunma","cc":"JP","places":[
+{"id":"s-00-jp10c1","n":"草津町","a":["Kusatsu"],"lon":138.596,"lat":36.62,"spots":[
+{"id":"s-00-jp10c1s1","n":"草津温泉汤畑","lon":138.597,"lat":36.623}]},
+{"id":"s-00-jp10xmaebashi","n":"前桥","a":["Maebashi"],"lon":139.061,"lat":36.39,"spots":[],"role":"seat"},
+{"id":"s-00-jp10xtakasaki","n":"高崎","a":["Takasaki"],"lon":139.004,"lat":36.322,"spots":[]}]},
+{"id":"s-00-jp11","n":"埼玉县","en":"Saitama","cc":"JP","places":[
+{"id":"s-00-jp11c1","n":"川越","a":["Kawagoe"],"lon":139.49,"lat":35.92,"spots":[
+{"id":"s-00-jp11c1s1","n":"川越一番街","lon":139.483,"lat":35.923},
+{"id":"s-00-jp11c1s2","n":"冰川神社","lon":139.489,"lat":35.928}]},
+{"id":"s-00-jp11xsaitama","n":"埼玉市","a":["Saitama","琦玉","さいたま"],"lon":139.646,"lat":35.861,"spots":[],"role":"seat"},
+{"id":"s-00-jp11xkawaguchi","n":"川口","a":["Kawaguchi"],"lon":139.724,"lat":35.807,"spots":[]},
+{"id":"s-00-jp11xtokorozawa","n":"所泽","a":["Tokorozawa"],"lon":139.47,"lat":35.8,"spots":[]},
+{"id":"s-00-jp11xkoshigaya","n":"越谷","a":["Koshigaya"],"lon":139.79,"lat":35.89,"spots":[]}]},
+{"id":"s-00-jp12","n":"千叶县","en":"Chiba","cc":"JP","places":[
+{"id":"s-00-jp12c1","n":"浦安","a":["Urayasu"],"lon":139.9,"lat":35.65,"spots":[
+{"id":"s-00-jp12c1s1","n":"东京迪士尼乐园","a":["Tokyo Disneyland"],"lon":139.88,"lat":35.633},
+{"id":"s-00-jp12c1s2","n":"东京迪士尼海洋","a":["DisneySea"],"lon":139.885,"lat":35.626}]},
+{"id":"s-00-jp12c2","n":"成田","a":["Narita"],"lon":140.32,"lat":35.78,"spots":[
+{"id":"s-00-jp12c2s1","n":"成田山新胜寺","lon":140.318,"lat":35.786},
+{"id":"s-00-jp12c2s2","n":"成田国际机场","lon":140.39,"lat":35.772}]},
+{"id":"s-00-jp12xchiba","n":"千叶","a":["Chiba"],"lon":140.107,"lat":35.607,"spots":[],"role":"seat"},
+{"id":"s-00-jp12xfunabashi","n":"船桥","a":["Funabashi"],"lon":139.98,"lat":35.694,"spots":[]},
+{"id":"s-00-jp12xmatsudo","n":"松户","a":["Matsudo"],"lon":139.904,"lat":35.787,"spots":[]},
+{"id":"s-00-jp12xkashiwa","n":"柏市","a":["Kashiwa"],"lon":139.98,"lat":35.86,"spots":[]},
+{"id":"s-00-jp12xichikawa","n":"市川","a":["Ichikawa"],"lon":139.93,"lat":35.72,"spots":[]}]},
+{"id":"s-00-jp13","n":"东京都","en":"Tokyo","cc":"JP","places":[
+{"id":"s-00-jp13c1","n":"东京","a":["Tokyo"],"lon":139.76,"lat":35.68,"spots":[
+{"id":"s-00-jp13c1s1","n":"东京塔","a":["Tokyo Tower"],"lon":139.745,"lat":35.659},
+{"id":"s-00-jp13c1s2","n":"东京晴空塔","a":["天空树","Skytree"],"lon":139.811,"lat":35.71},
+{"id":"s-00-jp13c1s3","n":"浅草寺","a":["Sensoji"],"lon":139.796,"lat":35.715},
+{"id":"s-00-jp13c1s4","n":"上野公园","lon":139.774,"lat":35.716},
+{"id":"s-00-jp13c1s5","n":"秋叶原","lon":139.773,"lat":35.699},
+{"id":"s-00-jp13c1s6","n":"皇居","lon":139.752,"lat":35.685},
+{"id":"s-00-jp13c1s7","n":"东京站","lon":139.767,"lat":35.681},
+{"id":"s-00-jp13c1s8","n":"银座","lon":139.765,"lat":35.672},
+{"id":"s-00-jp13c1s9","n":"筑地场外市场","lon":139.77,"lat":35.665},
+{"id":"s-00-jp13c1s10","n":"台场","lon":139.775,"lat":35.628},
+{"id":"s-00-jp13c1s11","n":"丰洲数字艺术馆","a":["teamLab Planets"],"lon":139.795,"lat":35.65}],"role":"capital"},
+{"id":"s-00-jp13c2","n":"涩谷区","a":["Shibuya"],"lon":139.7,"lat":35.66,"spots":[
+{"id":"s-00-jp13c2s1","n":"涩谷十字路口","lon":139.701,"lat":35.659},
+{"id":"s-00-jp13c2s2","n":"涩谷天空","a":["Shibuya Sky"],"lon":139.702,"lat":35.658},
+{"id":"s-00-jp13c2s3","n":"明治神宫","lon":139.7,"lat":35.676},
+{"id":"s-00-jp13c2s4","n":"原宿竹下通","lon":139.704,"lat":35.671}]},
+{"id":"s-00-jp13c3","n":"新宿区","a":["Shinjuku"],"lon":139.7,"lat":35.69,"spots":[
+{"id":"s-00-jp13c3s1","n":"新宿御苑","lon":139.71,"lat":35.685},
+{"id":"s-00-jp13c3s2","n":"歌舞伎町","lon":139.704,"lat":35.695},
+{"id":"s-00-jp13c3s3","n":"东京都厅观景台","lon":139.692,"lat":35.69}]},
+{"id":"s-00-jp13c4","n":"三鹰","a":["Mitaka"],"lon":139.56,"lat":35.68,"spots":[
+{"id":"s-00-jp13c4s1","n":"三鹰之森吉卜力美术馆","a":["宫崎骏"],"lon":139.57,"lat":35.696}]},
+{"id":"s-00-jp13xhachioji","n":"八王子","a":["Hachioji","八王子市"],"lon":139.316,"lat":35.666,"spots":[]},
+{"id":"s-00-jp13xmachida","n":"町田","a":["Machida"],"lon":139.438,"lat":35.548,"spots":[]}]},
+{"id":"s-00-jp14","n":"神奈川县","en":"Kanagawa","cc":"JP","places":[
+{"id":"s-00-jp14c1","n":"横滨","a":["Yokohama"],"lon":139.64,"lat":35.44,"spots":[
+{"id":"s-00-jp14c1s1","n":"横滨中华街","lon":139.646,"lat":35.443},
+{"id":"s-00-jp14c1s2","n":"横滨红砖仓库","lon":139.643,"lat":35.452},
+{"id":"s-00-jp14c1s3","n":"港未来21","lon":139.632,"lat":35.459}],"role":"seat","major":true},
+{"id":"s-00-jp14c2","n":"镰仓","a":["Kamakura"],"lon":139.55,"lat":35.32,"spots":[
+{"id":"s-00-jp14c2s1","n":"镰仓大佛","lon":139.536,"lat":35.316},
+{"id":"s-00-jp14c2s2","n":"镰仓高校前站","a":["灌篮高手"],"lon":139.5,"lat":35.306},
+{"id":"s-00-jp14c2s3","n":"鹤冈八幡宫","lon":139.556,"lat":35.326}],"major":true},
+{"id":"s-00-jp14c3","n":"藤泽","a":["Fujisawa"],"lon":139.49,"lat":35.34,"spots":[
+{"id":"s-00-jp14c3s1","n":"江之岛","lon":139.48,"lat":35.3}]},
+{"id":"s-00-jp14c4","n":"箱根","a":["Hakone"],"lon":139.04,"lat":35.23,"spots":[
+{"id":"s-00-jp14c4s1","n":"芦之湖","lon":139.007,"lat":35.211},
+{"id":"s-00-jp14c4s2","n":"箱根神社","lon":139.025,"lat":35.204},
+{"id":"s-00-jp14c4s3","n":"大涌谷","lon":139.021,"lat":35.245}]},
+{"id":"s-00-jp14xkawasaki","n":"川崎","a":["Kawasaki"],"lon":139.703,"lat":35.53,"spots":[],"major":true},
+{"id":"s-00-jp14xsagamihara","n":"相模原","a":["Sagamihara"],"lon":139.373,"lat":35.572,"spots":[]},
+{"id":"s-00-jp14xyokosuka","n":"横须贺","a":["Yokosuka"],"lon":139.673,"lat":35.281,"spots":[]}]},
+{"id":"s-00-jp15","n":"新潟县","en":"Niigata","cc":"JP","places":[
+{"id":"s-00-jp15c1","n":"汤泽","a":["Yuzawa"],"lon":138.81,"lat":36.94,"spots":[
+{"id":"s-00-jp15c1s1","n":"越后汤泽温泉","lon":138.806,"lat":36.937}]},
+{"id":"s-00-jp15xniigata","n":"新潟","a":["Niigata"],"lon":139.036,"lat":37.916,"spots":[],"role":"seat"},
+{"id":"s-00-jp15xnagaoka","n":"长冈","a":["Nagaoka"],"lon":138.85,"lat":37.45,"spots":[]}]},
+{"id":"s-00-jp16","n":"富山县","en":"Toyama","cc":"JP","places":[
+{"id":"s-00-jp16c1","n":"立山町","a":["Tateyama"],"lon":137.31,"lat":36.66,"spots":[
+{"id":"s-00-jp16c1s1","n":"立山黑部雪之大谷","lon":137.596,"lat":36.577},
+{"id":"s-00-jp16c1s2","n":"黑部水坝","lon":137.662,"lat":36.566}]},
+{"id":"s-00-jp16xtoyama","n":"富山","a":["Toyama"],"lon":137.214,"lat":36.696,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp17","n":"石川县","en":"Ishikawa","cc":"JP","places":[
+{"id":"s-00-jp17c1","n":"金泽","a":["Kanazawa"],"lon":136.66,"lat":36.56,"spots":[
+{"id":"s-00-jp17c1s1","n":"兼六园","lon":136.663,"lat":36.562},
+{"id":"s-00-jp17c1s2","n":"东茶屋街","lon":136.666,"lat":36.573},
+{"id":"s-00-jp17c1s3","n":"金泽21世纪美术馆","lon":136.658,"lat":36.56}],"role":"seat","major":true}]},
+{"id":"s-00-jp18","n":"福井县","en":"Fukui","cc":"JP","places":[
+{"id":"s-00-jp18c1","n":"坂井","a":["Sakai"],"lon":136.23,"lat":36.17,"spots":[
+{"id":"s-00-jp18c1s1","n":"东寻坊","lon":136.125,"lat":36.237}]},
+{"id":"s-00-jp18xfukui","n":"福井","a":["Fukui"],"lon":136.22,"lat":36.065,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp19","n":"山梨县","en":"Yamanashi","cc":"JP","places":[
+{"id":"s-00-jp19c1","n":"富士河口湖町","a":["Kawaguchiko"],"lon":138.75,"lat":35.5,"spots":[
+{"id":"s-00-jp19c1s1","n":"河口湖","a":["富士山"],"lon":138.751,"lat":35.521},
+{"id":"s-00-jp19c1s2","n":"大石公园","lon":138.745,"lat":35.524},
+{"id":"s-00-jp19c1s3","n":"富士山五合目","lon":138.732,"lat":35.394}]},
+{"id":"s-00-jp19c2","n":"富士吉田","a":["Fujiyoshida"],"lon":138.81,"lat":35.49,"spots":[
+{"id":"s-00-jp19c2s2","n":"富士急乐园","lon":138.781,"lat":35.487}],"major":true},
+{"id":"s-00-jp19xkofu","n":"甲府","a":["Kofu"],"lon":138.569,"lat":35.663,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp20","n":"长野县","en":"Nagano","cc":"JP","places":[
+{"id":"s-00-jp20c1","n":"松本","a":["Matsumoto"],"lon":137.97,"lat":36.24,"spots":[
+{"id":"s-00-jp20c1s1","n":"松本城","lon":137.969,"lat":36.239},
+{"id":"s-00-jp20c1s2","n":"上高地","lon":137.637,"lat":36.249}]},
+{"id":"s-00-jp20c2","n":"轻井泽","a":["Karuizawa"],"lon":138.63,"lat":36.34,"spots":[
+{"id":"s-00-jp20c2s1","n":"云场池","lon":138.629,"lat":36.353}]},
+{"id":"s-00-jp20xnagano","n":"长野","a":["Nagano"],"lon":138.194,"lat":36.648,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp21","n":"岐阜县","en":"Gifu","cc":"JP","places":[
+{"id":"s-00-jp21c1","n":"高山","a":["Takayama"],"lon":137.25,"lat":36.14,"spots":[
+{"id":"s-00-jp21c1s1","n":"飞驒高山老街","lon":137.26,"lat":36.141}]},
+{"id":"s-00-jp21c2","n":"白川村","a":["Shirakawa"],"lon":136.91,"lat":36.26,"spots":[
+{"id":"s-00-jp21c2s1","n":"白川乡合掌村","lon":136.907,"lat":36.257}]},
+{"id":"s-00-jp21xgifu","n":"岐阜","a":["Gifu"],"lon":136.76,"lat":35.424,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp22","n":"静冈县","en":"Shizuoka","cc":"JP","places":[
+{"id":"s-00-jp22c1","n":"富士宫","a":["Fujinomiya"],"lon":138.62,"lat":35.22,"spots":[
+{"id":"s-00-jp22c1s1","n":"富士山","a":["Mount Fuji"],"lon":138.727,"lat":35.361},
+{"id":"s-00-jp22c1s2","n":"白丝瀑布","lon":138.588,"lat":35.313}]},
+{"id":"s-00-jp22c2","n":"伊东","a":["Ito"],"lon":139.1,"lat":34.96,"spots":[
+{"id":"s-00-jp22c2s1","n":"大室山","a":["伊豆"],"lon":139.094,"lat":34.904},
+{"id":"s-00-jp22c2s2","n":"城崎海岸","a":["Jogasaki Coast","伊豆"],"lon":139.138,"lat":34.89}]},
+{"id":"s-00-jp22xshizuoka","n":"静冈","a":["Shizuoka"],"lon":138.383,"lat":34.976,"spots":[],"role":"seat"},
+{"id":"s-00-jp22xhamamatsu","n":"滨松","a":["Hamamatsu"],"lon":137.727,"lat":34.711,"spots":[],"major":true},
+{"id":"s-00-jp22xatami","n":"热海","a":["Atami"],"lon":139.071,"lat":35.095,"spots":[]}]},
+{"id":"s-00-jp23","n":"爱知县","en":"Aichi","cc":"JP","places":[
+{"id":"s-00-jp23c1","n":"名古屋","a":["Nagoya"],"lon":136.9,"lat":35.18,"spots":[
+{"id":"s-00-jp23c1s1","n":"名古屋城","lon":136.9,"lat":35.185},
+{"id":"s-00-jp23c1s2","n":"热田神宫","lon":136.909,"lat":35.128},
+{"id":"s-00-jp23c1s3","n":"日本乐高乐园","lon":136.845,"lat":35.05}],"role":"seat","major":true},
+{"id":"s-00-jp23c2","n":"长久手","a":["Nagakute"],"lon":137.05,"lat":35.18,"spots":[
+{"id":"s-00-jp23c2s1","n":"吉卜力公园","lon":137.088,"lat":35.174}]},
+{"id":"s-00-jp23xtoyota","n":"丰田","a":["Toyota"],"lon":137.156,"lat":35.082,"spots":[]},
+{"id":"s-00-jp23xtoyohashi","n":"丰桥","a":["Toyohashi"],"lon":137.392,"lat":34.77,"spots":[]},
+{"id":"s-00-jp23xokazaki","n":"冈崎","a":["Okazaki"],"lon":137.174,"lat":34.955,"spots":[]},
+{"id":"s-00-jp23xichinomiya","n":"一宫","a":["Ichinomiya"],"lon":136.802,"lat":35.303,"spots":[]}]},
+{"id":"s-00-jp24","n":"三重县","en":"Mie","cc":"JP","places":[
+{"id":"s-00-jp24c1","n":"伊势","a":["Ise"],"lon":136.71,"lat":34.49,"spots":[
+{"id":"s-00-jp24c1s1","n":"伊势神宫","lon":136.726,"lat":34.455}]},
+{"id":"s-00-jp24xtsu","n":"津市","a":["Tsu"],"lon":136.506,"lat":34.719,"spots":[],"role":"seat"},
+{"id":"s-00-jp24xyokkaichi","n":"四日市","a":["Yokkaichi"],"lon":136.62,"lat":34.97,"spots":[]}]},
+{"id":"s-00-jp25","n":"滋贺县","en":"Shiga","cc":"JP","places":[
+{"id":"s-00-jp25c1","n":"大津","a":["Otsu"],"lon":135.85,"lat":35,"spots":[
+{"id":"s-00-jp25c1s1","n":"琵琶湖","lon":136.1,"lat":35.23},
+{"id":"s-00-jp25c1s2","n":"比叡山延历寺","lon":135.84,"lat":35.07}],"role":"seat"}]},
+{"id":"s-00-jp26","n":"京都府","en":"Kyoto","cc":"JP","places":[
+{"id":"s-00-jp26c1","n":"京都","a":["Kyoto"],"lon":135.76,"lat":35.01,"spots":[
+{"id":"s-00-jp26c1s1","n":"清水寺","a":["Kiyomizudera"],"lon":135.785,"lat":34.995},
+{"id":"s-00-jp26c1s2","n":"伏见稻荷大社","a":["千本鸟居","Fushimi Inari"],"lon":135.773,"lat":34.967},
+{"id":"s-00-jp26c1s3","n":"金阁寺","lon":135.729,"lat":35.039},
+{"id":"s-00-jp26c1s4","n":"银阁寺","lon":135.798,"lat":35.027},
+{"id":"s-00-jp26c1s5","n":"岚山竹林","lon":135.669,"lat":35.017},
+{"id":"s-00-jp26c1s6","n":"渡月桥","lon":135.678,"lat":35.013},
+{"id":"s-00-jp26c1s7","n":"祇园","a":["祗园","Gion"],"lon":135.775,"lat":35.004},
+{"id":"s-00-jp26c1s8","n":"八坂神社","lon":135.778,"lat":35.004},
+{"id":"s-00-jp26c1s9","n":"二条城","lon":135.748,"lat":35.014},
+{"id":"s-00-jp26c1s10","n":"锦市场","lon":135.765,"lat":35.005},
+{"id":"s-00-jp26c1s11","n":"京都站","lon":135.758,"lat":34.985},
+{"id":"s-00-jp26c1s12","n":"三年坂二年坂","lon":135.781,"lat":34.998}],"role":"seat","major":true},
+{"id":"s-00-jp26c2","n":"宇治","a":["Uji"],"lon":135.8,"lat":34.89,"spots":[
+{"id":"s-00-jp26c2s1","n":"平等院","lon":135.807,"lat":34.889},
+{"id":"s-00-jp26c2s2","n":"宇治桥","lon":135.807,"lat":34.894}]},
+{"id":"s-00-jp26c3","n":"宫津","a":["Miyazu"],"lon":135.19,"lat":35.54,"spots":[
+{"id":"s-00-jp26c3s1","n":"天桥立","lon":135.191,"lat":35.569}]},
+{"id":"s-00-jp26c4","n":"伊根町","a":["Ine"],"lon":135.28,"lat":35.67,"spots":[
+{"id":"s-00-jp26c4s1","n":"伊根舟屋","lon":135.286,"lat":35.675}]}]},
+{"id":"s-00-jp27","n":"大阪府","en":"Osaka","cc":"JP","places":[
+{"id":"s-00-jp27c1","n":"大阪","a":["Osaka"],"lon":135.5,"lat":34.69,"spots":[
+{"id":"s-00-jp27c1s1","n":"大阪城公园","lon":135.526,"lat":34.687},
+{"id":"s-00-jp27c1s2","n":"日本环球影城","a":["USJ","Universal Studios Japan"],"lon":135.432,"lat":34.665},
+{"id":"s-00-jp27c1s3","n":"道顿堀","lon":135.502,"lat":34.669},
+{"id":"s-00-jp27c1s4","n":"心斋桥","lon":135.501,"lat":34.674},
+{"id":"s-00-jp27c1s5","n":"通天阁","lon":135.506,"lat":34.652},
+{"id":"s-00-jp27c1s6","n":"黑门市场","lon":135.506,"lat":34.665},
+{"id":"s-00-jp27c1s7","n":"梅田蓝天大厦","lon":135.49,"lat":34.705},
+{"id":"s-00-jp27c1s8","n":"海游馆","lon":135.429,"lat":34.655},
+{"id":"s-00-jp27c1s9","n":"难波八阪神社","lon":135.496,"lat":34.662}],"role":"seat","major":true},
+{"id":"s-00-jp27c2","n":"吹田","a":["Suita"],"lon":135.52,"lat":34.76,"spots":[
+{"id":"s-00-jp27c2s1","n":"万博纪念公园","lon":135.532,"lat":34.809}]},
+{"id":"s-00-jp27xsakai","n":"堺市","a":["Sakai"],"lon":135.483,"lat":34.573,"spots":[]},
+{"id":"s-00-jp27xhigashiosaka","n":"东大阪","a":["Higashiosaka"],"lon":135.6,"lat":34.68,"spots":[]},
+{"id":"s-00-jp27xtoyonaka","n":"丰中","a":["Toyonaka"],"lon":135.47,"lat":34.78,"spots":[]},
+{"id":"s-00-jp27xhirakata","n":"枚方","a":["Hirakata"],"lon":135.65,"lat":34.81,"spots":[]},
+{"id":"s-00-jp27xtakatsuki","n":"高槻","a":["Takatsuki"],"lon":135.62,"lat":34.847,"spots":[]}]},
+{"id":"s-00-jp28","n":"兵库县","en":"Hyogo","cc":"JP","places":[
+{"id":"s-00-jp28c1","n":"神户","a":["Kobe"],"lon":135.19,"lat":34.69,"spots":[
+{"id":"s-00-jp28c1s1","n":"神户港","lon":135.187,"lat":34.683},
+{"id":"s-00-jp28c1s2","n":"北野异人馆街","lon":135.19,"lat":34.7},
+{"id":"s-00-jp28c1s3","n":"有马温泉","lon":135.248,"lat":34.797}],"role":"seat","major":true},
+{"id":"s-00-jp28c2","n":"姬路","a":["Himeji"],"lon":134.69,"lat":34.83,"spots":[
+{"id":"s-00-jp28c2s1","n":"姬路城","lon":134.694,"lat":34.839}],"major":true},
+{"id":"s-00-jp28xnishinomiya","n":"西宫","a":["Nishinomiya"],"lon":135.342,"lat":34.737,"spots":[]},
+{"id":"s-00-jp28xamagasaki","n":"尼崎","a":["Amagasaki"],"lon":135.406,"lat":34.733,"spots":[]},
+{"id":"s-00-jp28xakashi","n":"明石","a":["Akashi"],"lon":134.997,"lat":34.643,"spots":[]}]},
+{"id":"s-00-jp29","n":"奈良县","en":"Nara","cc":"JP","places":[
+{"id":"s-00-jp29c1","n":"奈良","a":["Nara"],"lon":135.8,"lat":34.68,"spots":[
+{"id":"s-00-jp29c1s1","n":"奈良公园","lon":135.843,"lat":34.685},
+{"id":"s-00-jp29c1s2","n":"东大寺","lon":135.84,"lat":34.689},
+{"id":"s-00-jp29c1s3","n":"春日大社","lon":135.849,"lat":34.682},
+{"id":"s-00-jp29c1s4","n":"若草山","lon":135.854,"lat":34.691}],"role":"seat","major":true}]},
+{"id":"s-00-jp30","n":"和歌山县","en":"Wakayama","cc":"JP","places":[
+{"id":"s-00-jp30c1","n":"白滨","a":["Shirahama"],"lon":135.34,"lat":33.68,"spots":[
+{"id":"s-00-jp30c1s1","n":"白良滨","lon":135.343,"lat":33.681}]},
+{"id":"s-00-jp30c2","n":"那智胜浦","a":["Nachikatsuura"],"lon":135.94,"lat":33.63,"spots":[
+{"id":"s-00-jp30c2s1","n":"那智瀑布","lon":135.888,"lat":33.676},
+{"id":"s-00-jp30c2s2","n":"熊野那智大社","lon":135.89,"lat":33.669}]},
+{"id":"s-00-jp30xwakayama","n":"和歌山","a":["Wakayama"],"lon":135.171,"lat":34.23,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp31","n":"鸟取县","en":"Tottori","cc":"JP","places":[
+{"id":"s-00-jp31c1","n":"鸟取市","a":["Tottori"],"lon":134.24,"lat":35.5,"spots":[
+{"id":"s-00-jp31c1s1","n":"鸟取沙丘","lon":134.239,"lat":35.542}],"role":"seat"}]},
+{"id":"s-00-jp32","n":"岛根县","en":"Shimane","cc":"JP","places":[
+{"id":"s-00-jp32c1","n":"出云","a":["Izumo"],"lon":132.75,"lat":35.37,"spots":[
+{"id":"s-00-jp32c1s1","n":"出云大社","lon":132.685,"lat":35.402}]},
+{"id":"s-00-jp32xmatsue","n":"松江","a":["Matsue"],"lon":133.048,"lat":35.469,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp33","n":"冈山县","en":"Okayama","cc":"JP","places":[
+{"id":"s-00-jp33c1","n":"冈山市","a":["Okayama"],"lon":133.92,"lat":34.66,"spots":[
+{"id":"s-00-jp33c1s1","n":"冈山后乐园","lon":133.936,"lat":34.667}],"role":"seat"},
+{"id":"s-00-jp33c2","n":"仓敷","a":["Kurashiki"],"lon":133.77,"lat":34.59,"spots":[
+{"id":"s-00-jp33c2s1","n":"仓敷美观地区","lon":133.772,"lat":34.596}]}]},
+{"id":"s-00-jp34","n":"广岛县","en":"Hiroshima","cc":"JP","places":[
+{"id":"s-00-jp34c1","n":"广岛市","a":["Hiroshima"],"lon":132.46,"lat":34.38,"spots":[
+{"id":"s-00-jp34c1s1","n":"广岛和平纪念公园","lon":132.453,"lat":34.392}],"role":"seat","major":true},
+{"id":"s-00-jp34c2","n":"廿日市","a":["Hatsukaichi"],"lon":132.33,"lat":34.35,"spots":[
+{"id":"s-00-jp34c2s1","n":"严岛神社","a":["宫岛","海上鸟居"],"lon":132.319,"lat":34.296}]}]},
+{"id":"s-00-jp35","n":"山口县","en":"Yamaguchi","cc":"JP","places":[
+{"id":"s-00-jp35c1","n":"岩国","a":["Iwakuni"],"lon":132.22,"lat":34.17,"spots":[
+{"id":"s-00-jp35c1s1","n":"锦带桥","lon":132.178,"lat":34.168}]},
+{"id":"s-00-jp35xyamaguchi","n":"山口","a":["Yamaguchi"],"lon":131.473,"lat":34.178,"spots":[],"role":"seat"},
+{"id":"s-00-jp35xshimonoseki","n":"下关","a":["Shimonoseki"],"lon":130.94,"lat":33.96,"spots":[]}]},
+{"id":"s-00-jp36","n":"德岛县","en":"Tokushima","cc":"JP","places":[
+{"id":"s-00-jp36c1","n":"鸣门","a":["Naruto"],"lon":134.61,"lat":34.17,"spots":[
+{"id":"s-00-jp36c1s1","n":"鸣门漩涡","lon":134.65,"lat":34.237}]},
+{"id":"s-00-jp36xtokushima","n":"德岛","a":["Tokushima"],"lon":134.56,"lat":34.07,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp37","n":"香川县","en":"Kagawa","cc":"JP","places":[
+{"id":"s-00-jp37c1","n":"高松","a":["Takamatsu"],"lon":134.05,"lat":34.34,"spots":[
+{"id":"s-00-jp37c1s1","n":"栗林公园","lon":134.044,"lat":34.33}],"role":"seat"},
+{"id":"s-00-jp37c2","n":"直岛","a":["Naoshima"],"lon":134,"lat":34.46,"spots":[
+{"id":"s-00-jp37c2s1","n":"地中美术馆","lon":133.99,"lat":34.449}]}]},
+{"id":"s-00-jp38","n":"爱媛县","en":"Ehime","cc":"JP","places":[
+{"id":"s-00-jp38c1","n":"松山","a":["Matsuyama"],"lon":132.77,"lat":33.84,"spots":[
+{"id":"s-00-jp38c1s1","n":"道后温泉","lon":132.786,"lat":33.852},
+{"id":"s-00-jp38c1s2","n":"松山城","lon":132.765,"lat":33.845}],"role":"seat"}]},
+{"id":"s-00-jp39","n":"高知县","en":"Kochi","cc":"JP","places":[
+{"id":"s-00-jp39c1","n":"高知市","a":["Kochi"],"lon":133.53,"lat":33.56,"spots":[
+{"id":"s-00-jp39c1s1","n":"桂滨","lon":133.572,"lat":33.496}],"role":"seat"}]},
+{"id":"s-00-jp40","n":"福冈县","en":"Fukuoka","cc":"JP","places":[
+{"id":"s-00-jp40c1","n":"福冈市","a":["Fukuoka"],"lon":130.4,"lat":33.59,"spots":[
+{"id":"s-00-jp40c1s1","n":"大濠公园","lon":130.376,"lat":33.586},
+{"id":"s-00-jp40c1s2","n":"福冈塔","lon":130.351,"lat":33.593},
+{"id":"s-00-jp40c1s3","n":"博多运河城","lon":130.411,"lat":33.59}],"role":"seat","major":true},
+{"id":"s-00-jp40c2","n":"太宰府","a":["Dazaifu"],"lon":130.52,"lat":33.51,"spots":[
+{"id":"s-00-jp40c2s1","n":"太宰府天满宫","lon":130.534,"lat":33.522}]},
+{"id":"s-00-jp40xkitakyushu","n":"北九州","a":["Kitakyushu"],"lon":130.875,"lat":33.884,"spots":[],"major":true},
+{"id":"s-00-jp40xkurume","n":"久留米","a":["Kurume"],"lon":130.508,"lat":33.32,"spots":[]}]},
+{"id":"s-00-jp41","n":"佐贺县","en":"Saga","cc":"JP","places":[
+{"id":"s-00-jp41c1","n":"唐津","a":["Karatsu"],"lon":129.97,"lat":33.45,"spots":[
+{"id":"s-00-jp41c1s1","n":"唐津城","lon":129.978,"lat":33.454}]},
+{"id":"s-00-jp41xsaga","n":"佐贺","a":["Saga"],"lon":130.3,"lat":33.263,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp42","n":"长崎县","en":"Nagasaki","cc":"JP","places":[
+{"id":"s-00-jp42c1","n":"长崎市","a":["Nagasaki"],"lon":129.87,"lat":32.75,"spots":[
+{"id":"s-00-jp42c1s1","n":"稻佐山","lon":129.85,"lat":32.753},
+{"id":"s-00-jp42c1s2","n":"大浦天主堂","lon":129.87,"lat":32.734}],"role":"seat","major":true},
+{"id":"s-00-jp42c2","n":"佐世保","a":["Sasebo"],"lon":129.72,"lat":33.18,"spots":[
+{"id":"s-00-jp42c2s1","n":"豪斯登堡","lon":129.79,"lat":33.086}]}]},
+{"id":"s-00-jp43","n":"熊本县","en":"Kumamoto","cc":"JP","places":[
+{"id":"s-00-jp43c1","n":"熊本市","a":["Kumamoto"],"lon":130.71,"lat":32.8,"spots":[
+{"id":"s-00-jp43c1s1","n":"熊本城","lon":130.706,"lat":32.806}],"role":"seat"},
+{"id":"s-00-jp43c2","n":"阿苏","a":["Aso"],"lon":131.12,"lat":32.95,"spots":[
+{"id":"s-00-jp43c2s1","n":"阿苏火山","lon":131.086,"lat":32.884},
+{"id":"s-00-jp43c2s2","n":"草千里","lon":131.055,"lat":32.885}]}]},
+{"id":"s-00-jp44","n":"大分县","en":"Oita","cc":"JP","places":[
+{"id":"s-00-jp44c1","n":"别府","a":["Beppu"],"lon":131.49,"lat":33.28,"spots":[
+{"id":"s-00-jp44c1s1","n":"海地狱","lon":131.469,"lat":33.316}]},
+{"id":"s-00-jp44c2","n":"由布","a":["Yufu"],"lon":131.43,"lat":33.18,"spots":[
+{"id":"s-00-jp44c2s1","n":"由布院温泉","a":["汤布院"],"lon":131.36,"lat":33.266},
+{"id":"s-00-jp44c2s2","n":"金鳞湖","lon":131.369,"lat":33.266}]},
+{"id":"s-00-jp44xoita","n":"大分","a":["Oita"],"lon":131.61,"lat":33.24,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp45","n":"宫崎县","en":"Miyazaki","cc":"JP","places":[
+{"id":"s-00-jp45c1","n":"高千穗町","a":["Takachiho"],"lon":131.31,"lat":32.71,"spots":[
+{"id":"s-00-jp45c1s1","n":"高千穗峡","lon":131.297,"lat":32.702}]},
+{"id":"s-00-jp45xmiyazaki","n":"宫崎","a":["Miyazaki"],"lon":131.42,"lat":31.91,"spots":[],"role":"seat"}]},
+{"id":"s-00-jp46","n":"鹿儿岛县","en":"Kagoshima","cc":"JP","places":[
+{"id":"s-00-jp46c1","n":"鹿儿岛市","a":["Kagoshima"],"lon":130.55,"lat":31.59,"spots":[
+{"id":"s-00-jp46c1s1","n":"樱岛火山","lon":130.657,"lat":31.592},
+{"id":"s-00-jp46c1s2","n":"仙岩园","lon":130.577,"lat":31.617}],"role":"seat"},
+{"id":"s-00-jp46c2","n":"屋久岛","a":["Yakushima"],"lon":130.53,"lat":30.35,"spots":[
+{"id":"s-00-jp46c2s1","n":"绳文杉","lon":130.531,"lat":30.36}]}]},
+{"id":"s-00-jp47","n":"冲绳县","en":"Okinawa","cc":"JP","places":[
+{"id":"s-00-jp47c1","n":"那霸","a":["Naha"],"lon":127.68,"lat":26.21,"spots":[
+{"id":"s-00-jp47c1s1","n":"首里城","lon":127.719,"lat":26.217},
+{"id":"s-00-jp47c1s2","n":"国际通","lon":127.687,"lat":26.215},
+{"id":"s-00-jp47c1s3","n":"波上宫","lon":127.671,"lat":26.22}],"role":"seat","major":true},
+{"id":"s-00-jp47c2","n":"本部町","a":["Motobu"],"lon":127.9,"lat":26.66,"spots":[
+{"id":"s-00-jp47c2s1","n":"冲绳美丽海水族馆","lon":127.878,"lat":26.694}]},
+{"id":"s-00-jp47c3","n":"恩纳村","a":["Onna"],"lon":127.85,"lat":26.5,"spots":[
+{"id":"s-00-jp47c3s1","n":"万座毛","lon":127.851,"lat":26.505}]},
+{"id":"s-00-jp47c4","n":"石垣岛","a":["Ishigaki"],"lon":124.16,"lat":24.34,"spots":[
+{"id":"s-00-jp47c4s1","n":"川平湾","lon":124.142,"lat":24.452}]}]}]},"AU":{"n":"澳大利亚","unit":"州和领地","regions":[
+{"id":"s-00-auact","n":"首都领地","en":"Australian Capital Territory","cc":"AU","places":[
+{"id":"s-00-auactc1","n":"堪培拉","a":["Canberra"],"lon":149.13,"lat":-35.28,"spots":[
+{"id":"s-00-auactc1s1","n":"澳大利亚国会大厦","lon":149.125,"lat":-35.308},
+{"id":"s-00-auactc1s2","n":"澳大利亚国家博物馆","lon":149.12,"lat":-35.293},
+{"id":"s-00-auactc1s3","n":"格里芬湖","lon":149.122,"lat":-35.294},
+{"id":"s-00-auactc1s4","n":"澳大利亚战争纪念馆","lon":149.148,"lat":-35.281}],"role":"capital"}]},
+{"id":"s-00-aujbt","n":"杰维斯湾领地","en":"Jervis Bay Territory","cc":"AU","places":[
+{"id":"s-00-aujbtc1","n":"杰维斯湾","a":["Jervis Bay"],"lon":150.69,"lat":-35.15,"spots":[
+{"id":"s-00-aujbtc1s1","n":"博德里国家公园","lon":150.681,"lat":-35.155},
+{"id":"s-00-aujbtc1s2","n":"默里海滩","lon":150.753,"lat":-35.126}]}]},
+{"id":"s-00-aunsw","n":"新南威尔士州","en":"New South Wales","cc":"AU","places":[
+{"id":"s-00-aunswc1","n":"悉尼","a":["Sydney","雪梨"],"lon":151.21,"lat":-33.87,"spots":[
+{"id":"s-00-aunswc1s1","n":"悉尼歌剧院","a":["Sydney Opera House"],"lon":151.2153,"lat":-33.8568},
+{"id":"s-00-aunswc1s2","n":"悉尼海港大桥","lon":151.211,"lat":-33.852},
+{"id":"s-00-aunswc1s3","n":"岩石区","lon":151.208,"lat":-33.859},
+{"id":"s-00-aunswc1s4","n":"达令港","a":["情人港"],"lon":151.2,"lat":-33.873},
+{"id":"s-00-aunswc1s5","n":"悉尼皇家植物园","lon":151.216,"lat":-33.864},
+{"id":"s-00-aunswc1s6","n":"邦迪海滩","a":["Bondi Beach"],"lon":151.277,"lat":-33.891},
+{"id":"s-00-aunswc1s7","n":"塔龙加动物园","lon":151.241,"lat":-33.843},
+{"id":"s-00-aunswc1s8","n":"维多利亚女王大厦","lon":151.207,"lat":-33.872},
+{"id":"s-00-aunswc1s9","n":"曼利海滩","lon":151.289,"lat":-33.797}],"role":"seat","major":true},
+{"id":"s-00-aunswc2","n":"卡通巴","a":["Katoomba"],"lon":150.31,"lat":-33.71,"spots":[
+{"id":"s-00-aunswc2s1","n":"蓝山三姐妹峰","a":["Blue Mountains"],"lon":150.314,"lat":-33.735},
+{"id":"s-00-aunswc2s2","n":"蓝山世界","lon":150.3,"lat":-33.728}]},
+{"id":"s-00-aunswc3","n":"拜伦湾","a":["Byron Bay"],"lon":153.62,"lat":-28.64,"spots":[
+{"id":"s-00-aunswc3s1","n":"拜伦角灯塔","lon":153.638,"lat":-28.639}]},
+{"id":"s-00-aunswc4","n":"卧龙岗","a":["Wollongong"],"lon":150.89,"lat":-34.43,"spots":[
+{"id":"s-00-aunswc4s1","n":"海崖大桥","lon":150.974,"lat":-34.255}],"major":true},
+{"id":"s-00-aunswxnewcastle","n":"纽卡斯尔","a":["Newcastle","纽卡素"],"lon":151.78,"lat":-32.928,"spots":[],"major":true},
+{"id":"s-00-aunswxcentralcoast","n":"中央海岸","a":["Central Coast","戈斯福德"],"lon":151.34,"lat":-33.425,"spots":[]},
+{"id":"s-00-aunswxcoffsharbour","n":"科夫斯港","a":["Coffs Harbour"],"lon":153.115,"lat":-30.296,"spots":[]},
+{"id":"s-00-aunswxportmacquarie","n":"麦夸里港","a":["Port Macquarie"],"lon":152.91,"lat":-31.43,"spots":[]},
+{"id":"s-00-aunswxwaggawagga","n":"沃加沃加","a":["Wagga Wagga"],"lon":147.37,"lat":-35.11,"spots":[]},
+{"id":"s-00-aunswxalbury","n":"奥尔伯里","a":["Albury"],"lon":146.91,"lat":-36.08,"spots":[]},
+{"id":"s-00-aunswxdubbo","n":"达博","a":["Dubbo"],"lon":148.6,"lat":-32.25,"spots":[]},
+{"id":"s-00-aunswxbrokenhill","n":"布罗肯希尔","a":["Broken Hill"],"lon":141.46,"lat":-31.96,"spots":[]}]},
+{"id":"s-00-aunt","n":"北领地","en":"Northern Territory","cc":"AU","places":[
+{"id":"s-00-auntc1","n":"乌鲁鲁","a":["Uluru","艾尔斯岩"],"lon":131.03,"lat":-25.34,"spots":[
+{"id":"s-00-auntc1s1","n":"乌鲁鲁巨石","lon":131.036,"lat":-25.344},
+{"id":"s-00-auntc1s2","n":"卡塔丘塔","lon":130.73,"lat":-25.3}],"major":true},
+{"id":"s-00-auntc2","n":"达尔文","a":["Darwin"],"lon":130.84,"lat":-12.46,"spots":[
+{"id":"s-00-auntc2s1","n":"明迪尔海滩","lon":130.832,"lat":-12.445},
+{"id":"s-00-auntc2s2","n":"卡卡杜国家公园","lon":132.5,"lat":-12.85}],"role":"seat","major":true},
+{"id":"s-00-auntc3","n":"爱丽丝泉","a":["Alice Springs"],"lon":133.88,"lat":-23.7,"spots":[
+{"id":"s-00-auntc3s1","n":"安扎克山","lon":133.88,"lat":-23.695}],"major":true},
+{"id":"s-00-auntxkatherine","n":"凯瑟琳","a":["Katherine"],"lon":132.265,"lat":-14.466,"spots":[]}]},
+{"id":"s-00-auqld","n":"昆士兰州","en":"Queensland","cc":"AU","places":[
+{"id":"s-00-auqldc1","n":"布里斯班","a":["Brisbane"],"lon":153.025,"lat":-27.47,"spots":[
+{"id":"s-00-auqldc1s1","n":"南岸公园","lon":153.023,"lat":-27.478},
+{"id":"s-00-auqldc1s2","n":"龙柏考拉保护区","lon":152.969,"lat":-27.534},
+{"id":"s-00-auqldc1s3","n":"故事桥","lon":153.036,"lat":-27.464}],"role":"seat","major":true},
+{"id":"s-00-auqldc2","n":"黄金海岸","a":["Gold Coast"],"lon":153.42,"lat":-28,"spots":[
+{"id":"s-00-auqldc2s1","n":"冲浪者天堂","lon":153.431,"lat":-28.001},
+{"id":"s-00-auqldc2s2","n":"华纳兄弟电影世界","lon":153.313,"lat":-27.907},
+{"id":"s-00-auqldc2s3","n":"海洋世界","lon":153.425,"lat":-27.956},
+{"id":"s-00-auqldc2s4","n":"可伦宾野生动物园","lon":153.48,"lat":-28.136}],"major":true},
+{"id":"s-00-auqldc3","n":"凯恩斯","a":["Cairns"],"lon":145.77,"lat":-16.92,"spots":[
+{"id":"s-00-auqldc3s1","n":"大堡礁","a":["Great Barrier Reef"],"lon":146.27,"lat":-16.73},
+{"id":"s-00-auqldc3s2","n":"绿岛","lon":145.973,"lat":-16.759},
+{"id":"s-00-auqldc3s3","n":"库兰达雨林","lon":145.64,"lat":-16.82},
+{"id":"s-00-auqldc3s4","n":"凯恩斯海滨大道","lon":145.775,"lat":-16.919}],"major":true},
+{"id":"s-00-auqldc4","n":"圣灵群岛","a":["Whitsundays"],"lon":148.96,"lat":-20.27,"spots":[
+{"id":"s-00-auqldc4s1","n":"白天堂沙滩","lon":149.036,"lat":-20.281},
+{"id":"s-00-auqldc4s2","n":"心形礁","lon":149.248,"lat":-19.775},
+{"id":"s-00-auqldc4s3","n":"汉密尔顿岛","lon":148.953,"lat":-20.352}]},
+{"id":"s-00-auqldxsunshinecoast","n":"阳光海岸","a":["Sunshine Coast"],"lon":153.09,"lat":-26.655,"spots":[],"major":true},
+{"id":"s-00-auqldxtownsville","n":"汤斯维尔","a":["Townsville"],"lon":146.816,"lat":-19.259,"spots":[],"major":true},
+{"id":"s-00-auqldxtoowoomba","n":"图文巴","a":["Toowoomba"],"lon":151.95,"lat":-27.56,"spots":[]},
+{"id":"s-00-auqldxmackay","n":"麦凯","a":["Mackay"],"lon":149.18,"lat":-21.14,"spots":[]},
+{"id":"s-00-auqldxrockhampton","n":"罗克汉普顿","a":["Rockhampton"],"lon":150.51,"lat":-23.38,"spots":[]},
+{"id":"s-00-auqldxbundaberg","n":"班达伯格","a":["Bundaberg"],"lon":152.35,"lat":-24.866,"spots":[]},
+{"id":"s-00-auqldxherveybay","n":"赫维湾","a":["Hervey Bay"],"lon":152.84,"lat":-25.29,"spots":[]},
+{"id":"s-00-auqldxgladstone","n":"格拉德斯通","a":["Gladstone"],"lon":151.255,"lat":-23.84,"spots":[]},
+{"id":"s-00-auqldxipswich","n":"伊普斯威奇","a":["Ipswich"],"lon":152.76,"lat":-27.615,"spots":[]}]},
+{"id":"s-00-ausa","n":"南澳大利亚州","en":"South Australia","cc":"AU","places":[
+{"id":"s-00-ausac1","n":"阿德莱德","a":["Adelaide"],"lon":138.6,"lat":-34.93,"spots":[
+{"id":"s-00-ausac1s1","n":"阿德莱德中央市场","lon":138.598,"lat":-34.929},
+{"id":"s-00-ausac1s2","n":"格雷尔海滩","a":["Glenelg Beach"],"lon":138.51,"lat":-34.98},
+{"id":"s-00-ausac1s3","n":"德国村","a":["Hahndorf"],"lon":138.809,"lat":-35.03}],"role":"seat","major":true},
+{"id":"s-00-ausac2","n":"袋鼠岛","a":["Kangaroo Island"],"lon":137.21,"lat":-35.79,"spots":[
+{"id":"s-00-ausac2s1","n":"神奇岩石","lon":136.754,"lat":-36.05},
+{"id":"s-00-ausac2s2","n":"海豹湾","lon":137.318,"lat":-35.995}]},
+{"id":"s-00-ausaxmountgambier","n":"甘比尔山","a":["Mount Gambier"],"lon":140.78,"lat":-37.83,"spots":[]},
+{"id":"s-00-ausaxportlincoln","n":"林肯港","a":["Port Lincoln"],"lon":135.86,"lat":-34.72,"spots":[]},
+{"id":"s-00-ausaxportaugusta","n":"奥古斯塔港","a":["Port Augusta"],"lon":137.77,"lat":-32.49,"spots":[]}]},
+{"id":"s-00-autas","n":"塔斯马尼亚州","en":"Tasmania","cc":"AU","places":[
+{"id":"s-00-autasc1","n":"霍巴特","a":["Hobart"],"lon":147.33,"lat":-42.88,"spots":[
+{"id":"s-00-autasc1s1","n":"萨拉曼卡广场","lon":147.332,"lat":-42.887},
+{"id":"s-00-autasc1s2","n":"惠灵顿山","lon":147.236,"lat":-42.895},
+{"id":"s-00-autasc1s3","n":"古今艺术博物馆","a":["MONA"],"lon":147.261,"lat":-42.812}],"role":"seat","major":true},
+{"id":"s-00-autasc2","n":"朗塞斯顿","a":["Launceston"],"lon":147.14,"lat":-41.43,"spots":[
+{"id":"s-00-autasc2s1","n":"卡德奈特峡谷","lon":147.119,"lat":-41.447}],"major":true},
+{"id":"s-00-autasc3","n":"菲欣纳半岛","a":["Freycinet"],"lon":148.3,"lat":-42.13,"spots":[
+{"id":"s-00-autasc3s1","n":"酒杯湾","lon":148.3,"lat":-42.166}]},
+{"id":"s-00-autasc4","n":"摇篮山","a":["Cradle Mountain"],"lon":145.95,"lat":-41.67,"spots":[
+{"id":"s-00-autasc4s1","n":"鸽子湖","lon":145.96,"lat":-41.66}]},
+{"id":"s-00-autasxdevonport","n":"德文波特","a":["Devonport"],"lon":146.35,"lat":-41.18,"spots":[]},
+{"id":"s-00-autasxburnie","n":"伯尼","a":["Burnie"],"lon":145.91,"lat":-41.05,"spots":[]}]},
+{"id":"s-00-auvic","n":"维多利亚州","en":"Victoria","cc":"AU","places":[
+{"id":"s-00-auvicc1","n":"墨尔本","a":["Melbourne"],"lon":144.96,"lat":-37.81,"spots":[
+{"id":"s-00-auvicc1s1","n":"弗林德斯街车站","lon":144.967,"lat":-37.818},
+{"id":"s-00-auvicc1s2","n":"维多利亚州立图书馆","lon":144.965,"lat":-37.81},
+{"id":"s-00-auvicc1s3","n":"墨尔本皇家植物园","lon":144.98,"lat":-37.831},
+{"id":"s-00-auvicc1s4","n":"霍西尔巷","lon":144.969,"lat":-37.816},
+{"id":"s-00-auvicc1s5","n":"维多利亚女王市场","lon":144.957,"lat":-37.807},
+{"id":"s-00-auvicc1s6","n":"布莱顿彩色小屋","lon":144.986,"lat":-37.918},
+{"id":"s-00-auvicc1s7","n":"墨尔本大学","lon":144.961,"lat":-37.798}],"role":"seat","major":true},
+{"id":"s-00-auvicc2","n":"大洋路","a":["Great Ocean Road"],"lon":143.4,"lat":-38.7,"spots":[
+{"id":"s-00-auvicc2s1","n":"十二门徒岩","a":["Twelve Apostles"],"lon":143.105,"lat":-38.666},
+{"id":"s-00-auvicc2s2","n":"洛克阿德峡谷","lon":143.054,"lat":-38.648},
+{"id":"s-00-auvicc2s3","n":"奥特韦角灯塔","lon":143.512,"lat":-38.857}]},
+{"id":"s-00-auvicc3","n":"菲利普岛","a":["Phillip Island"],"lon":145.24,"lat":-38.49,"spots":[
+{"id":"s-00-auvicc3s1","n":"企鹅归巢","a":["企鹅岛"],"lon":145.149,"lat":-38.508},
+{"id":"s-00-auvicc3s2","n":"诺比司角","lon":145.118,"lat":-38.519}]},
+{"id":"s-00-auvicc4","n":"贝尔格雷夫","a":["Belgrave"],"lon":145.35,"lat":-37.91,"spots":[
+{"id":"s-00-auvicc4s1","n":"普芬比利蒸汽小火车","lon":145.356,"lat":-37.909}]},
+{"id":"s-00-auvicxgeelong","n":"吉朗","a":["Geelong"],"lon":144.36,"lat":-38.15,"spots":[],"major":true},
+{"id":"s-00-auvicxballarat","n":"巴拉瑞特","a":["Ballarat","巴拉腊特"],"lon":143.85,"lat":-37.56,"spots":[]},
+{"id":"s-00-auvicxbendigo","n":"本迪戈","a":["Bendigo"],"lon":144.28,"lat":-36.757,"spots":[]},
+{"id":"s-00-auvicxmildura","n":"米尔杜拉","a":["Mildura"],"lon":142.16,"lat":-34.185,"spots":[]},
+{"id":"s-00-auvicxshepparton","n":"谢珀顿","a":["Shepparton"],"lon":145.4,"lat":-36.38,"spots":[]},
+{"id":"s-00-auvicxwarrnambool","n":"瓦南布尔","a":["Warrnambool"],"lon":142.48,"lat":-38.38,"spots":[]}]},
+{"id":"s-00-auwa","n":"西澳大利亚州","en":"Western Australia","cc":"AU","places":[
+{"id":"s-00-auwac1","n":"珀斯","a":["Perth","帕斯"],"lon":115.86,"lat":-31.95,"spots":[
+{"id":"s-00-auwac1s1","n":"国王公园","lon":115.833,"lat":-31.96},
+{"id":"s-00-auwac1s2","n":"伊丽莎白码头","lon":115.856,"lat":-31.957},
+{"id":"s-00-auwac1s3","n":"弗里曼特尔市场","lon":115.75,"lat":-32.057},
+{"id":"s-00-auwac1s4","n":"罗特尼斯岛","a":["鼠岛"],"lon":115.52,"lat":-32}],"role":"seat","major":true},
+{"id":"s-00-auwac2","n":"杰拉尔顿","a":["Geraldton"],"lon":114.61,"lat":-28.77,"spots":[
+{"id":"s-00-auwac2s1","n":"赫特潟湖","a":["粉红湖"],"lon":114.24,"lat":-28.17}]},
+{"id":"s-00-auwac3","n":"塞万提斯","a":["Cervantes"],"lon":115.07,"lat":-30.5,"spots":[
+{"id":"s-00-auwac3s1","n":"尖峰石阵","lon":115.16,"lat":-30.604}]},
+{"id":"s-00-auwac4","n":"玛格丽特河","a":["Margaret River"],"lon":115.07,"lat":-33.95,"spots":[
+{"id":"s-00-auwac4s1","n":"巴瑟尔顿栈桥","lon":115.34,"lat":-33.644}]},
+{"id":"s-00-auwaxfremantle","n":"弗里曼特尔","a":["Fremantle"],"lon":115.75,"lat":-32.056,"spots":[]},
+{"id":"s-00-auwaxmandurah","n":"曼杜拉","a":["Mandurah"],"lon":115.72,"lat":-32.53,"spots":[]},
+{"id":"s-00-auwaxbunbury","n":"班伯里","a":["Bunbury"],"lon":115.64,"lat":-33.33,"spots":[]},
+{"id":"s-00-auwaxbroome","n":"布鲁姆","a":["Broome"],"lon":122.237,"lat":-17.96,"spots":[]},
+{"id":"s-00-auwaxalbany","n":"奥尔巴尼","a":["Albany"],"lon":117.88,"lat":-35.025,"spots":[]},
+{"id":"s-00-auwaxkalgoorlie","n":"卡尔古利","a":["Kalgoorlie"],"lon":121.47,"lat":-30.75,"spots":[]},
+{"id":"s-00-auwaxesperance","n":"埃斯佩兰斯","a":["Esperance"],"lon":121.89,"lat":-33.86,"spots":[]},
+{"id":"s-00-auwaxexmouth","n":"埃克斯茅斯","a":["Exmouth"],"lon":114.13,"lat":-21.93,"spots":[]}]}]}}

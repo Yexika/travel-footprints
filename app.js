@@ -1,4 +1,4 @@
-/* 我的世界足迹 — 世界 → 中国 → 省 三级可标记地图
+/* 我的世界足迹 — v4.0 · 世界 → 国家 → 地区
  * 数据保存：Claude 云端（在 Claude 里打开时）/ GitHub 仓库里的 footprints.json（主人用令牌，或别人登录后经服务器提交）/ 本机浏览器
  */
 (function(){
@@ -19,8 +19,10 @@ const LS='worldmap.v2',LS1='worldmap.v1',LSG='worldmap.gh',LSA='worldmap.api';
 const CN_BOX={type:'MultiPoint',coordinates:[[73.5,39.4],[135.1,48.4],[123.3,53.6],[109.6,18.1],[97.3,28.2],[87.5,49.2]]};
 const INSET_PROV=['440000','450000','460000','710000','350000','810000','820000'];
 const HINTS={
-  world:{view:'点国家查看或标记，点中国进入省份地图；拖动平移，滚轮或双指缩放。',been:'涂色模式：点一下国家就标为「去过」，再点一下取消。',want:'涂色模式：点一下国家就标为「想去」，再点一下取消。',pin:'点地图上任意位置放一个地点，城市、海岛、雪山都行。'},
-  china:{view:'点省份进入局部图；去过的城市会插上小红旗，点小红旗可以直接打开那个城市。',been:'涂色模式：点一下省份就标为「去过」，再点一下取消。',want:'涂色模式：点一下省份就标为「想去」，再点一下取消。',pin:'点地图上任意位置放一个地点。'},
+  world:{view:'点国家查看或标记，也可以从上方直接进入六国地图。拖动平移，滚轮或双指缩放。',been:'涂色模式：点一下国家就标为「去过」，再点一下取消。',want:'涂色模式：点一下国家就标为「想去」，再点一下取消。',pin:'点地图上任意位置放一个地点，城市、海岛、雪山都行。'},
+  country:{view:'点地区进入城市和景点清单。小红旗标出到过的城市或片区。',been:'点城市或地区标为「去过」，再点一下取消。',want:'点城市或地区标为「想去」，再点一下取消。',pin:'点地图放一个自己的地点。'},
+  region:{view:'点圆点查看足迹，或在下方清单打卡。',been:'点地区或圆点标为「去过」，再点一下取消。',want:'点地区或圆点标为「想去」，再点一下取消。',pin:'点地图放一个自己的地点。'},
+  china:{view:'点省份进入局部图；去过的城市会插上小红旗，点小红旗可以直接打开那个城市。',been:'涂色模式：点一下城市或省份就标为「去过」，再点一下取消。',want:'涂色模式：点一下城市或省份就标为「想去」，再点一下取消。',pin:'点地图上任意位置放一个地点。'},
   prov:{view:'点城市或景点（圆点）查看和标记，去过的景点会插上小红旗；下面有这个省的景点清单。',been:'涂色模式：点城市或景点就标为「去过」，再点一下取消。',want:'涂色模式：点城市或景点就标为「想去」，再点一下取消。',pin:'点地图上任意位置放一个自己的地点，比如一家店、一条徒步线。'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -71,8 +73,61 @@ function prep(f,key,name,sub){
   if(g&&g.type==='MultiPolygon'){let ba=-1;for(const c of g.coordinates){const p={type:'Polygon',coordinates:c},a=d3.geoArea(p);if(a>ba){ba=a;main=p;}}}
   f.main=main;f.ga=d3.geoArea(f);return f;
 }
+// s-00- 是专用于国际地图的编号段，兼容 v2 备份和已部署的登录服务。
+// 国际目录与中国清单分开，父级关系只在显示时计算，绝不回写到用户标记里。
+let countries={},country=null;
+const intl={},maps={};
+const countryHash=cc=>'#country-'+cc;
+const regionHash=id=>'#region-'+id.slice(5);
+function registerIntl(catalog){
+  countries=catalog;
+  for(const [cc,co] of Object.entries(countries)){
+    for(const r of co.regions){
+      intl[r.id]={...r,kind:'地区',parents:[cc]};
+      for(const c of r.places){
+        intl[c.id]={...c,kind:'城市/片区',cc,parents:[r.id,cc]};
+        for(const s of c.spots)intl[s.id]={...s,kind:'景点',cc,parents:[c.id,r.id,cc]};
+      }
+    }
+  }
+}
+async function loadCountry(cc){
+  if(maps[cc])return maps[cc];
+  const t=await getJSON(`data/intl/${cc}.json?v=4.0`);
+  const feats=topojson.feature(t,t.objects.regions).features.map(f=>{
+    const r=intl[f.properties.id];
+    prep(f,r.id,r.n,r.en+' · '+countries[cc].n);
+    f.drill=regionHash(r.id);
+    return f;
+  });
+  return maps[cc]=feats;
+}
+function regionPoints(){
+  return view==='region'?intl[prov].places.flatMap(c=>c.spots):[];
+}
+let showCities=false;
+function mapSpots(){
+  if(view==='region'&&showCities)return intl[prov].places;
+  return view==='prov'?SPOTS.filter(s=>s.p===prov):regionPoints();
+}
+function intlSub(x){
+  return x.parents.map(nameOf).join(' · ');
+}
+function openIntl(id){
+  const x=intl[id];
+  if(!x){nav(countryHash(id));return;}
+  if(x.kind==='地区'){nav(regionHash(id));return;}
+  const region=x.parents[x.parents.length-2];
+  goThen(regionHash(region),()=>focusSpot(id));
+}
 async function loadBase(){
-  const [w,c,n,s,ct]=await Promise.all([getJSON('data/world.json'),getJSON('data/china.json'),getJSON('data/names.json'),getJSON('data/spots.json'),getJSON('data/centers.json').catch(()=>({}))]);
+  const [w,c,n,s,ct,catalog,worldCities]=await Promise.all([getJSON('data/world.json'),getJSON('data/china.json'),getJSON('data/names.json'),getJSON('data/spots.json'),getJSON('data/centers.json').catch(()=>({})),
+    getJSON('data/intl/catalog.json?v=4.0-cities').catch(()=>null),
+    getJSON('data/intl/capitals.json?v=4.0-cities').catch(()=>null)]);
+  if(worldCities)capitals=worldCities;
+  else toast('首都数据暂时无法加载，请刷新重试。');
+  if(catalog)registerIntl(catalog);
+  else toast('国际目录暂时无法加载，已有足迹仍保留。请刷新重试。');
   NAMES=n;CENTERS=ct||{};
   SPOTS=s.filter(x=>x&&x.id&&x.n&&isFinite(x.lon)&&isFinite(x.lat));
   for(const x of SPOTS)SPOT[x.id]=x;
@@ -81,10 +136,15 @@ async function loadBase(){
   // 世界图层里的中国轮廓改用与省界同源的数据（台湾、香港、澳门单独成块，点击进入对应省级地图）
   const cnGeom=topojson.merge(c,c.objects.prov.geometries.filter(g=>!['710000','810000','820000'].includes(g.properties.a)));
   const wf=topojson.feature(w,w.objects.countries).features.filter(f=>f.properties&&f.properties.k);
+  // 世界底图简化后没有图瓦卢的面，保留首都坐标作为入口，不改变陆地面积。
+  if(capitals.TV?.length&&!wf.some(f=>f.properties.k==='TV')){
+    const {lon,lat}=capitals.TV[0];
+    wf.push({type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},properties:{k:'TV',zh:'图瓦卢',en:'Tuvalu',ct:'OC'}});
+  }
   for(const f of wf){
     const p=f.properties;if(p.k==='CN')f.geometry=cnGeom;
     prep(f,W2CN[p.k]||p.k,p.zh,`${p.en} · ${CT[p.ct]||''}`);f.wk=p.k;f.ct=p.ct;
-    if(p.k==='CN')f.drill='#china';else if(W2CN[p.k])f.drill='#p-'+W2CN[p.k];
+    if(countries[p.k])f.drill=countryHash(p.k);else if(p.k==='CN')f.drill='#china';else if(W2CN[p.k])f.drill='#p-'+W2CN[p.k];
   }
   wf.sort((a,b)=>(a.wk==='CN')-(b.wk==='CN'));
   WORLD={feats:wf,total:d3.sum(wf,f=>f.ga)};
@@ -107,7 +167,8 @@ function normPins(o){const n={};if(o&&typeof o==='object')for(const [k,v] of Obj
 function derive(){
   const d={};const up=(k,s)=>{if(d[k]!=='been')d[k]=s==='been'?'been':(d[k]||s);};
   for(const [k,m] of Object.entries(marks)){
-    if(k.startsWith('s-')){const sp=SPOT[k];if(!sp)continue;up(k,m.s);up(sp.c,m.s);up(sp.p,m.s);up('CN',m.s);}
+    if(intl[k]){up(k,m.s);for(const parent of intl[k].parents)up(parent,m.s);}
+    else if(k.startsWith('s-')){const sp=SPOT[k];if(!sp)continue;up(k,m.s);up(sp.c,m.s);up(sp.p,m.s);up('CN',m.s);}
     else if(/^\d{6}$/.test(k)){up(k,m.s);const p=k.slice(0,2)+'0000';if(p!==k)up(p,m.s);up('CN',m.s);}
     else up(k,m.s);
   }
@@ -117,12 +178,14 @@ function kids(key){
   const r=[];
   for(const [k,m] of Object.entries(marks)){
     if(k===key)continue;
-    if(k.startsWith('s-')){const sp=SPOT[k];if(sp&&(key==='CN'||key===sp.p||key===sp.c))r.push([sp.n,m.s]);}
+    if(intl[k]){if(intl[k].parents.includes(key))r.push([intl[k].n,m.s]);}
+    else if(k.startsWith('s-')){const sp=SPOT[k];if(sp&&(key==='CN'||key===sp.p||key===sp.c))r.push([sp.n,m.s]);}
     else if(/^\d{6}$/.test(k)&&(key==='CN'||(key.endsWith('0000')&&k.slice(0,2)===key.slice(0,2))))r.push([short(NAMES[k]||k),m.s]);
   }
   return r;
 }
 function nameOf(k){
+  if(intl[k])return intl[k].n;
   if(k.startsWith('s-'))return SPOT[k]?SPOT[k].n:k;
   if(/^\d{6}$/.test(k))return short(NAMES[k]||k);
   const f=WORLD&&WORLD.feats.find(x=>x.key===k);return f?f.name:k;
@@ -135,7 +198,7 @@ function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({v:2,marks,pins}
 function put(col,id,v){
   if(backend==='claude'){qPut(col,id,v);return;}
   saveLocal();
-  if(backend==='github')ghSchedule();
+  if(backend==='github'){GH.q.set(col+'/'+id,{col,id,v});ghSchedule();}
   else if(backend==='api'){AP.q.set(col+'/'+id,{c:col,k:id,v:v||null});apiSchedule();}
 }
 // Claude 云端：一次写一份，同一份文档合并排队
@@ -161,7 +224,7 @@ function qFail(c){
   else{if(c==='revoked')pend.clear();setSync('err');}
 }
 // GitHub：把整份足迹写进仓库里的 footprints.json（停手 1.5 秒后合并成一次提交）
-const GH={cfg:null,sha:null,timer:0,busy:false,again:false,retry:0};
+const GH={q:new Map(),cfg:null,sha:null,timer:0,busy:false,again:false,retry:0};
 function ghReadCfg(){try{const c=JSON.parse(localStorage.getItem(LSG)||'null');return c&&c.repo&&c.token?c:null;}catch(e){return null;}}
 // 镜像站（比如自己服务器上的国内镜像）：同步脚本会在网站根目录写一个 mirror.json，里面是 {"repo":"用户名/仓库名","branch":"main"}
 let MIRROR=null;
@@ -181,20 +244,43 @@ async function ghGet(c){
   if(r.status===404)return {sha:null,data:null};
   if(!r.ok){const e=new Error('gh');e.status=r.status;throw e;}
   const j=await r.json();
-  let data=null;try{data=JSON.parse(b64dec(j.content)||'{}');}catch(e){data=null;}
+  const data=JSON.parse(b64dec(j.content));
+  if(!j.sha||!data||!data.marks||typeof data.marks!=='object'||Array.isArray(data.marks)||(data.pins!=null&&(typeof data.pins!=='object'||Array.isArray(data.pins))))throw new Error('无法识别足迹数据');
   return {sha:j.sha,data};
 }
-async function ghPut(){
-  const c=GH.cfg;
-  const body={message:'更新旅行足迹',branch:c.branch||'main',content:b64enc(JSON.stringify({v:2,updated:new Date().toISOString(),marks,pins},null,1))};
-  if(GH.sha)body.sha=GH.sha;
-  const send=()=>fetch(ghURL(c),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghH(c)),body:JSON.stringify(body)});
-  let r=await send();
-  if(r.status===409||r.status===422){
-    const cur=await ghGet(c);GH.sha=cur.sha;if(cur.sha)body.sha=cur.sha;else delete body.sha;r=await send();
+function applyGhChanges(data,changes){
+  const doc={marks:normMarks(data?.marks),pins:normPins(data?.pins)};
+  for(const {col,id,v} of changes){
+    if(v)doc[col][id]=v;else delete doc[col][id];
   }
-  if(!r.ok){const e=new Error('gh');e.status=r.status;throw e;}
-  const j=await r.json();GH.sha=j.content&&j.content.sha;
+  return doc;
+}
+async function ghPut(){
+  const c=GH.cfg,batch=new Map(GH.q);
+  let doc={marks,pins},sha=GH.sha,rebased=false;
+  for(let attempt=0;attempt<2;attempt++){
+    if(!sha||attempt){
+      const cur=await ghGet(c);
+      if(c!==GH.cfg)return;
+      if(cur.sha){doc=applyGhChanges(cur.data,batch.values());rebased=true;}
+      sha=cur.sha;
+    }
+    const body={message:'更新旅行足迹',branch:c.branch||'main',content:b64enc(JSON.stringify({v:2,updated:new Date().toISOString(),...doc},null,1))};
+    if(sha)body.sha=sha;
+    const r=await fetch(ghURL(c),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghH(c)),body:JSON.stringify(body)});
+    if(c!==GH.cfg)return;
+    if(!attempt&&(r.status===409||r.status===422))continue;
+    if(!r.ok){const e=new Error('gh');e.status=r.status;throw e;}
+    const j=await r.json();
+    if(c!==GH.cfg)return;
+    GH.sha=j.content?.sha;
+    for(const [key,op] of batch)if(GH.q.get(key)===op)GH.q.delete(key);
+    if(rebased){
+      ({marks,pins}=applyGhChanges(doc,GH.q.values()));
+      saveLocal();renderAll();
+    }
+    return;
+  }
 }
 function ghSchedule(){setSync('gh-saving');clearTimeout(GH.timer);GH.timer=setTimeout(ghFlush,1500);}
 async function ghFlush(){
@@ -222,7 +308,10 @@ async function ghConnect(repo,branch,token){
   const remote={marks:normMarks(cur.data&&cur.data.marks),pins:normPins(cur.data&&cur.data.pins)};
   const local=backend==='local'?{marks,pins}:(readLocal()||{marks:{},pins:{}});
   const merged={marks:mergeObj(remote.marks,local.marks),pins:mergeObj(remote.pins,local.pins)};
-  GH.cfg=c;GH.sha=cur.sha;
+  GH.cfg=c;GH.sha=cur.sha;GH.q.clear();
+  for(const col of ['marks','pins'])for(const [id,v] of Object.entries(merged[col])){
+    if(v!==remote[col][id])GH.q.set(col+'/'+id,{col,id,v});
+  }
   try{localStorage.setItem(LSG,JSON.stringify(c));}catch(e){}
   backend='github';ro=false;document.body.classList.remove('ro');
   marks=merged.marks;pins=merged.pins;saveLocal();renderAll();setMode(mode);
@@ -231,7 +320,7 @@ async function ghConnect(repo,branch,token){
 }
 function ghDisconnect(){
   try{localStorage.removeItem(LSG);}catch(e){}
-  GH.cfg=null;GH.sha=null;clearTimeout(GH.timer);GH.timer=0;backend='local';setSync('local');updGhBtn();
+  GH.cfg=null;GH.sha=null;GH.q.clear();clearTimeout(GH.timer);GH.timer=0;backend='local';setSync('local');updGhBtn();
 }
 // 登录编辑：账号密码交给 site.json 里写的登录服务（自己的服务器）验证；
 // 登录后的改动发给服务器，由服务器在 GitHub 最新的 footprints.json 上合并提交，GitHub 令牌不经过浏览器
@@ -369,13 +458,22 @@ function layout(force){
   }else{
     proj=d3.geoMercator();path.projection(proj);
     h=Math.round(W<600?Math.max(340,Math.min(W*0.95,vh*0.62)):Math.max(320,Math.min(W*0.68,vh*0.76)));
+    if(view==='country'&&W<600&&['JP','KR'].includes(country))h=Math.max(h,Math.round(Math.min(W*1.42,vh*.61)));
     const fitF=curFeats.filter(f=>f.key!=='460300');
-    proj.fitExtent([[24,24],[W-24,h-24]],{type:'FeatureCollection',features:fitF.length?fitF:curFeats});
-    const b=path.bounds({type:'FeatureCollection',features:curFeats});
+    // 远离主城的岛屿仍可平移到达。初始范围同时包含近海景点和城市。
+    const extent={type:'FeatureCollection',features:curFeats.slice()};
+    if(country){
+      const places=view==='region'?intl[prov].places:countries[country].regions.flatMap(r=>r.places);
+      const points={type:'Feature',geometry:{type:'MultiPoint',coordinates:[...places,...places.flatMap(c=>c.spots)].map(p=>[p.lon,p.lat])}};
+      extent.features.push(points);
+      const main=curFeats.map(f=>['s-00-jp13','s-00-autas','s-00-aunsw'].includes(f.key)?{...f,geometry:f.main.geometry||f.main}:f);
+      proj.fitExtent([[24,30],[W-28,h-(W<600?82:54)]],{type:'FeatureCollection',features:[...main,points]});
+    }else proj.fitExtent([[24,24],[W-24,h-24]],{type:'FeatureCollection',features:fitF.length?fitF:curFeats});
+    const b=path.bounds(extent);
     TE=[[Math.min(0,b[0][0]-40),Math.min(0,b[0][1]-40)],[Math.max(W,b[1][0]+40),Math.max(h,b[1][1]+40)]];
   }
   H=h;fig.style.height=H+'px';svg.attr('width',W).attr('height',H);
-  zoom.extent([[0,0],[W,H]]).translateExtent(TE).scaleExtent([minK,view==='world'?16:view==='prov'?64:24]);
+  zoom.extent([[0,0],[W,H]]).translateExtent(TE).scaleExtent([minK,view==='world'?96:view==='prov'||country?64:32]);
   gBg.selectAll('*').remove();
   if(view==='world'){gBg.append('path').attr('class','sea').attr('d',path(sphere));gBg.append('path').attr('class','grat').attr('d',path(grat));}
   gC.selectAll('path').attr('d',path);
@@ -399,28 +497,275 @@ function drawInset(){
   g.append('path').attr('class','jd').attr('d',ipath(CHINA.jd));
   gIns.append('text').attr('class','ins-t').attr('x',x+iw-6).attr('y',y+ih-5).attr('text-anchor','end').text('南海诸岛');
 }
+/* ---------- 世界和国家地图上的地名 ---------- */
+// 图例的三个级别只决定显示方式，不占用用户的标记编号。
+const gAtlas=root.insert('g',()=>gFlag.node()).attr('class','atlas');
+const atlasView=()=>view==='world'||view==='china'||view==='country';
+let atlas=[],capitals={},preferRegions=false;
+$('#priority').addEventListener('click',()=>{
+  preferRegions=!preferRegions;
+  $('#priority').setAttribute('aria-pressed',String(preferRegions));
+  placeLabels();
+});
+const cnMajor=new Set('上海 重庆 天津 深圳 杭州 苏州 厦门 青岛 大连 宁波 东莞 佛山 无锡 珠海 三亚 桂林 丽江 大理州 西双版纳州 张家界 泉州 温州 南通 徐州 洛阳 烟台 唐山 汕头 常州 绍兴 金华 嘉兴 中山 惠州 潍坊 临沂 台州 扬州 南阳 保定 包头 鄂尔多斯 宜昌 襄阳 柳州 北海 遵义 喀什 敦煌 酒泉 秦皇岛 大同 齐齐哈尔 吉林 威海 海东 香港 澳门'.split(' '));
+const hubs='北京 吉隆坡 东京 首尔 新加坡 堪培拉 大阪 京都 名古屋 札幌 福冈市 横滨 广岛市 仙台 那霸 神户 上海 广州 深圳 杭州 成都 重庆 武汉 南京 香港 西安 昆明 釜山 仁川 济州市 大邱 大田 光州 乔治市 亚庇 新山 古晋 马六甲市 怡保 悉尼 墨尔本 布里斯班 珀斯 凯恩斯 阿德莱德 达尔文 霍巴特 黄金海岸 兀兰 樟宜 裕廊 圣淘沙'.split(' ');
+const worldKey='CN JP KR MY SG AU US CA RU IN GB FR DE IT BR EG ZA TH ID NZ MX AR SA ES TR VN'.split(' ');
+function cityPriority(d){
+  const i=hubs.indexOf(d.n);
+  if(d.role==='capital')return 300;
+  if(i>=0)return 200-i;
+  return d.major&&d.role==='seat'?93:d.role==='seat'?85:d.major?75:10;
+}
+function chinaPoints(){
+  const list=[];
+  for(const [id,name] of Object.entries(NAMES)){
+    const p=id.slice(0,2)+'0000',special=MUNI.includes(p)||p==='710000';
+    if(!CENTERS[id]||(special?id!==p:id===p))continue;
+    if(!special&&!/市$|自治州$|地区$|盟$/.test(name))continue;
+    const n=id==='710000'?'台北':short(name);
+    const role=id==='110000'?'capital':id==='710000'||id.endsWith('0100')?'seat':'city';
+    const [lon,lat]=CENTERS[id];
+    list.push({id,prov:p,n,lon,lat,role,major:cnMajor.has(n)||special});
+  }
+  // 台湾省原图只提供省级轮廓，这些城市定位到省内，不新增行政区编号。
+  for(const [n,lon,lat] of [['高雄',120.30,22.63],['台中',120.68,24.15],['台南',120.20,23.0],['新北',121.46,25.01],['桃园',121.3,24.99],['新竹',120.97,24.80],['花莲',121.61,23.98]]){
+    list.push({id:'tw-'+n,n,lon,lat,role:'city',prov:'710000',locate:true});
+  }
+  return list;
+}
+function countryPoints(){
+  if(view==='china')return chinaPoints();
+  const list=[];
+  for(const r of countries[country].regions){
+    if(r.city)list.push({...r.city,id:r.id,prov:r.id,major:true});
+    for(const c of r.places){
+      const display=({'s-00-my16c1':'布城','s-00-my15c1':'纳闽'})[c.id]||c.n;
+      list.push({...c,n:display,prov:r.id,role:c.role||'city'});
+    }
+  }
+  return list;
+}
+function worldPoints(){
+  const out=[];
+  for(const f of curFeats){
+    if(W2CN[f.wk])continue;
+    const rows=capitals[f.wk];
+    if(!rows){
+      if(Number.isFinite(f.cen?.[0]))out.push({id:f.key,n:f.name,p:f.cen,role:'land',area:f.a});
+      continue;
+    }
+    for(const [i,c] of rows.entries()){
+      out.push({...c,id:f.key,uid:f.key+i,land:f.name,area:f.a,role:'capital',secondary:i>0});
+    }
+  }
+  return out;
+}
+function pointInfo(d){
+  if(d.land)return d.land+' · 首都 '+d.n;
+  if(!d.prov)return d.n;
+  const region=intl[d.prov]?.n||NAMES[d.prov];
+  return [d.n,d.role==='capital'?'首都':d.role==='seat'?'省会 / 州府':'',region===d.n?'':region].filter(Boolean).join(' · ');
+}
+function prepareAtlas(){
+  atlas=[];gAtlas.selectAll('*').remove();
+  const picker=$('#cityJump');
+  $('#cityTools').hidden=!['china','country'].includes(view);
+  if(!atlasView())return;
+  const world=view==='world';
+  atlas=world?worldPoints():countryPoints();
+  for(const d of atlas){
+    d.p=d.p||proj([d.lon,d.lat]);
+    d.uid=d.uid||d.id;
+    const rank=worldKey.indexOf(d.id);
+    d.priority=world?(d.secondary?0:rank>=0?1e8-rank:d.area):cityPriority(d);
+  }
+  if(!world){
+    const rows=atlas.slice().sort((a,b)=>a.n.localeCompare(b.n,'zh-CN'));
+    picker.innerHTML='<option value="">按城市名进入…</option>'+rows.map(d=>{
+      const region=intl[d.prov]?.n||NAMES[d.prov];
+      return `<option value="${esc(d.id)}">${esc(d.n)}${region&&region!==d.n?' · '+esc(region):''}</option>`;
+    }).join('');
+  }
+  const items=gAtlas.selectAll('g.atlas-point').data(atlas,d=>d.uid).join('g')
+    .attr('class',d=>'atlas-point '+d.role).attr('data-name',d=>d.n).attr('aria-label',pointInfo);
+  items.append('line').attr('class','leader');
+  const symbols=items.filter(d=>d.role!=='land');
+  symbols.append('rect').attr('x',-8).attr('y',-8).attr('width',16).attr('height',16).attr('fill','transparent');
+  symbols.append('circle').attr('class','rim').attr('r',d=>d.role==='capital'?(world?4:6):d.role==='seat'?4:2.8);
+  symbols.filter(d=>d.role==='capital').append('circle').attr('class','inner').attr('r',world?1.65:2.9);
+  const label=items.append('g').attr('class','atlas-label');
+  label.append('rect').attr('fill','transparent');
+  label.append('text').text(d=>d.land||d.n);
+  label.filter(d=>d.land&&d.land!==d.n).append('text').attr('class','sub').text(d=>d.n);
+  items.each(function(d){d.node=this;});
+}
+function visitCity(d){
+  if(view==='world'){
+    const f=AREA[d.id];
+    if(f.drill)nav(f.drill);
+    else if(d.land)focusPoint(d.lon,d.lat,{t:'a',k:f.key},Math.max(3,fitT(f.main).k));
+    else focusArea(f.key);
+  }else if(view==='country')openIntl(d.id);
+  else if(d.locate)goThen('#p-'+d.prov,()=>{closeCard();const p=proj([d.lon,d.lat]);go(C(d3.zoomIdentity.translate(W/2,H/2).scale(5).translate(-p[0],-p[1])));scrollToMap();});
+  else if(d.id===d.prov)nav('#p-'+d.prov);
+  else goThen('#p-'+d.prov,()=>focusArea(d.id));
+}
+$('#cityJump').addEventListener('change',e=>{
+  const d=atlas.find(p=>p.id===e.target.value);e.target.value='';
+  if(d){setMode('view');visitCity(d);$('.nav').scrollIntoView({block:'start'});}
+});
+// 在屏幕坐标中放置符号和文字。地理锚点不随文字避让而移动。
+function placeAtlas(){
+  const world=view==='world',mobile=W<600,boxes=[],markers=[];
+  const compact=!world&&mobile&&K<1.45;
+  gAtlas.classed('compact',compact);
+  const inside=b=>b[0]>=3&&b[1]>=3&&b[2]<=W-3&&b[3]<=H-3;
+  const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  const free=b=>inside(b)&&!boxes.some(a=>overlaps(a,b));
+  for(const el of [$('.legend'),$('.zoom')]){
+    boxes.push([el.offsetLeft-4,el.offsetTop-4,el.offsetLeft+el.offsetWidth+4,el.offsetTop+el.offsetHeight+4]);
+  }
+  if(view==='china'){
+    const rect=$('#insrect');boxes.push([+rect.getAttribute('x'),+rect.getAttribute('y'),W-60,H]);
+  }
+  const flagScale=K>=2?1:(mobile ? .54 : .68);
+  const flags=[],visibleFlags=new Set();
+  for(const f of FLAGS){
+    const [x,y]=T.apply(f._p),b=[x-2,y-8-25*flagScale,x+16*flagScale,y-7];
+    if(flags.some(a=>overlaps(a,b)))continue;
+    flags.push(b);boxes.push(b);visibleFlags.add(f);
+  }
+  gFlag.selectAll('g.flag').style('display',f=>visibleFlags.has(f)?null:'none');
+  for(const p of Object.values(pins)){
+    const [x,y]=T.apply(proj([p.lon,p.lat]));boxes.push([x-8,y-22,x+8,y+1]);
+  }
+  const highlighted=d=>world&&sel?.k===d.id;
+  const score=d=>d.priority+(highlighted(d)?2e9:0)+(world&&D[d.id]&&!d.secondary?1200:!world&&D[d.id]&&d.priority<110?12:0);
+  const candidates=atlas.slice().sort((a,b)=>score(b)-score(a));
+  for(const d of candidates){
+    d.show=false;d.pos=null;
+    const [x,y]=T.apply(d.p);
+    const r=world?3.5:d.role==='capital'?6:d.role==='seat'?(compact?3.25:4.5):3;
+    const box=[x-r,y-r,x+r,y+r];
+    if(!inside(box))continue;
+    if(world){
+      if(!highlighted(d)&&d.priority<1e7){
+        if(K<1.35&&d.area*K*K<(D[d.id]?380:1150))continue;
+        if(K<3&&d.area*K*K<340&&!D[d.id])continue;
+        if(d.secondary&&K<3)continue;
+      }
+    }else if(d.priority===10&&!D[d.id]&&K<(mobile?1.65:country==='SG'?1:country==='MY'||country==='KR'||country==='AU'?1.2:1.8))continue;
+    if(!world&&preferRegions&&d.role==='city'&&K<1.5)continue;
+    if(markers.some(t=>Math.hypot(t[0]-x,t[1]-y)<r+t[2]-.6))continue;
+    d.show=true;d.xy=[x,y];d.radius=r;
+    if(d.role!=='land'){
+      markers.push([x,y,r]);boxes.push(box);
+    }
+  }
+  // 有空间时直接排在点旁，密集地区尝试短引线。
+  function label(d){
+    if(!d.show)return;
+    const [x,y]=d.xy,two=d.land&&d.land!==d.n;
+    const size=world?13:d.role==='capital'?15:d.role==='seat'?13:12;
+    const w=Math.max((d.land||d.n).length*size,two?d.n.length*12:0)+6,h=two?32:19;
+    const gap=d.radius+2;
+    const offsets=[[gap,-h/2],[-w-gap,-h/2],[-w/2,-h-gap],[-w/2,gap],[gap,-h-2],[-w-gap,-h-2],[gap,2],[-w-gap,2]];
+    if(d.role==='land')offsets.unshift([-w/2,-h/2]);
+    if(d.priority>=70||D[d.id]||highlighted(d)){
+      for(const dist of (d.priority>110?[14,24,36,52,68]:[15,28,41]))for(const i of [1,-1])for(const j of [0,-1,1,-.5,.5]){
+        offsets.push([i>0?dist:-w-dist,-h/2+j*dist*.78]);
+      }
+    }
+    for(const [dx,dy] of offsets){
+      const b=[x+dx,y+dy,x+dx+w,y+dy+h];
+      if(!free(b))continue;
+      const lx=Math.min(dx+w,Math.max(dx,0)),ly=Math.min(dy+h,Math.max(dy,0));
+      if(Math.hypot(lx,ly)>gap+3){
+        let blocked=false;
+        for(let j=gap;j<Math.hypot(lx,ly)-1;j+=4){
+          const t=j/Math.hypot(lx,ly),u=x+t*lx,v=y+t*ly;
+          if(boxes.some(a=>a[2]-a[0]>14&&u>a[0]&&u<a[2]&&v>a[1]&&v<a[3])){blocked=true;break;}
+        }
+        if(blocked)continue;
+      }
+      d.pos={dx,dy,lx,ly,w,h,two};boxes.push(b);break;
+    }
+    if(!d.pos&&(world||d.priority===10)&&!D[d.id])d.show=false;
+  }
+  const cutoff=preferRegions?250:85;
+  for(const d of candidates)if(world||d.priority>=cutoff)label(d);
+  // 保留省名。直辖市和同名城市的文字仅排一次。
+  const names=new Set(candidates.filter(d=>d.pos).map(d=>d.n));
+  const shown=new Set();
+  if(!world){
+    for(const d of LBL.slice().sort((a,b)=>b.pri-a.pri)){
+      if(names.has(d.t)||d.pri*K*K<d.w*(preferRegions?2:6))continue;
+      const [x,y]=T.apply([d.x,d.y]);
+      for(const [ox,oy] of [[0,0],[0,-18],[0,18],[-20,0],[20,0],[18,17],[18,-17],[-18,17],[-18,-17],[-34,0],[34,0],[0,34],[0,-34]]){
+        const b=[x+ox-d.w/2,y+oy-9,x+ox+d.w/2,y+oy+9];
+        if(!free(b)||!pathContains(d.key,x+ox,y+oy))continue;
+        d.ox=ox;d.oy=oy;boxes.push(b);shown.add(d.id);names.add(d.t);break;
+      }
+    }
+    gLbl.selectAll('text').classed('hid',d=>!shown.has(d.id)).attr('x',d=>d.ox||0).attr('y',d=>4+(d.oy||0));
+    for(const d of candidates)if(d.priority<cutoff&&!names.has(d.n))label(d);
+  }
+  if(world){
+    const labeled=new Set(candidates.filter(d=>d.show&&d.land).map(d=>d.id));
+    gDot.selectAll('circle').style('display',f=>labeled.has(f.key)?'none':null);
+  }
+  for(const d of atlas){
+    const node=d.node;node.style.display=d.show?'':'none';
+    if(!d.show)continue;
+    const g=node.querySelector('g'),line=node.querySelector('line'),a=d.pos;
+    g.style.display=a?'':'none';
+    line.style.display=a&&Math.hypot(a.lx,a.ly)>d.radius+5?'':'none';
+    if(!a)continue;
+    line.setAttribute('x2',a.lx);line.setAttribute('y2',a.ly);
+    g.setAttribute('transform',`translate(${a.dx},${a.dy})`);
+    const rect=g.firstChild;
+    rect.setAttribute('width',a.w);rect.setAttribute('height',a.h);
+    const txt=g.querySelectorAll('text');
+    txt[0].setAttribute('x',a.w/2);txt[0].setAttribute('y',a.two?13:14);
+    if(txt[1]){txt[1].setAttribute('x',a.w/2);txt[1].setAttribute('y',28);}
+  }
+}
+function pathContains(key,x,y){
+  const point=proj.invert(T.invert([x,y]));
+  return point&&d3.geoContains(AREA[key],point);
+}
+
 function buildLabels(){
-  LBL=[];
+  LBL=[];prepareAtlas();
   if(view!=='world'){
     for(const f of curFeats){if(!f.cen||!isFinite(f.cen[0]))continue;LBL.push({id:'a'+f.key,key:f.key,x:f.cen[0],y:f.cen[1],t:f.name,cls:'a',pri:f.a,w:f.name.length*13+6,h:16});}
-    if(view==='prov')for(const s of SPOTS){if(s.p!==prov)continue;const p=proj([s.lon,s.lat]);if(!p)continue;LBL.push({id:s.id,x:p[0],y:p[1],dx:14,t:s.n,cls:'s',pri:s.g?2e12:1e12,w:s.n.length*13+6,h:16,st:true});}
+    for(const s of mapSpots()){const p=proj([s.lon,s.lat]);if(!p)continue;LBL.push({id:s.id,x:p[0],y:p[1],dx:14,t:s.n,cls:'s',pri:s.g?2e12:1e12,w:s.n.length*13+6,h:16,st:true});}
   }
   gLbl.selectAll('text').data(LBL,d=>d.id).join('text').attr('class',d=>'lbl '+d.cls).attr('x',d=>d.dx||0).attr('y',4).text(d=>d.t);
 }
 function placeLabels(){
+  if(atlasView()){placeAtlas();return;}
   if(!LBL.length)return;
   const placed=[],vis=new Set();
-  if(view==='prov')for(const s of SPOTS){if(s.p!==prov)continue;const p=proj([s.lon,s.lat]);if(!p)continue;const q=T.apply(p);placed.push(marks[s.id]&&marks[s.id].s==='been'?[q[0]-3,q[1]-24,q[0]+11,q[1]+3]:[q[0]-7,q[1]-7,q[0]+7,q[1]+7]);}
+  for(const s of mapSpots()){const p=proj([s.lon,s.lat]);if(!p)continue;const q=T.apply(p);placed.push(D[s.id]==='been'?[q[0]-3,q[1]-24,q[0]+11,q[1]+3]:[q[0]-7,q[1]-7,q[0]+7,q[1]+7]);}
   for(const d of FLAGS){const q=T.apply(d._p);placed.push([q[0]-3,q[1]-22,q[0]+15,q[1]+2]);}
   for(const d of LBL.slice().sort((a,b)=>b.pri-a.pri)){
     const q=T.apply([d.x,d.y]);
+    if(d.st&&country)d.dx=q[0]+14+d.w>W?-d.w-10:14;
     const x0=d.st?q[0]+(d.dx||0):q[0]-d.w/2,y0=q[1]+7-d.h,box=[x0,y0,x0+d.w,y0+d.h];
     if(box[2]<0||box[0]>W||box[3]<0||box[1]>H)continue;
-    if(!d.st){const f=AREA[d.key];if(f&&f.a*K*K<d.w*d.h*0.7)continue;}
-    if(placed.some(b=>b[0]<box[2]&&box[0]<b[2]&&b[1]<box[3]&&box[1]<b[3]))continue;
+    if(country&&(box[0]<0||box[2]>W||box[1]<0||box[3]>H))continue;
+    if(!d.st){const f=AREA[d.key];if(f&&f.a*K*K<d.w*d.h*(country?0.08:0.7))continue;}
+    const overlaps=()=>placed.some(b=>b[0]<box[2]&&box[0]<b[2]&&b[1]<box[3]&&box[1]<b[3]);
+    if(overlaps()){
+      if(!country||!d.st||d.dx<0)continue;
+      // 城区景点密集时，优先尝试在圆点左侧排字。
+      d.dx=-d.w-10;box[0]=q[0]+d.dx;box[2]=box[0]+d.w;
+      if(box[0]<0||overlaps())continue;
+    }
     placed.push(box);vis.add(d.id);
   }
-  gLbl.selectAll('text').classed('hid',d=>!vis.has(d.id));
+  gLbl.selectAll('text').attr('x',d=>d.dx||0).classed('hid',d=>!vis.has(d.id));
 }
 function cls(f){const s=D[f.key];return 'c'+(s?' '+s:'')+(sel&&sel.t==='a'&&sel.k===f.key?' sel':'');}
 function pinT(d){const p=proj([d.lon,d.lat])||[0,0];return `translate(${p[0]},${p[1]}) scale(${1/K})`;}
@@ -428,9 +773,10 @@ function scaleDeps(){
   d3.select('#hatch').attr('patternTransform',`rotate(45) scale(${1/K})`);
   gDot.selectAll('circle').attr('r',4.5/K);
   gSpot.selectAll('g.spot').attr('transform',d=>`translate(${d._p[0]},${d._p[1]}) scale(${1/K})`);
-  gFlag.selectAll('g.flag').attr('transform',d=>`translate(${d._p[0]},${d._p[1]}) scale(${1/K})`);
+  gFlag.selectAll('g.flag').attr('transform',d=>`translate(${d._p[0]},${d._p[1]}) scale(${1/K}) translate(0,-8) scale(${K>=2?1:W<600 ? .54 : .68})`);
+  gAtlas.selectAll('.atlas-point').attr('transform',d=>`translate(${d.p[0]},${d.p[1]}) scale(${1/K})`);
   gPin.selectAll('g.pin').attr('transform',pinT);
-  gPin.classed('plbl',K>=2.5||view==='prov');
+  gPin.classed('plbl',view!=='world'&&(K>=2.5||view==='prov'));
   gLbl.selectAll('text').attr('transform',d=>`translate(${d.x},${d.y}) scale(${1/K})`);
 }
 function renderMap(){
@@ -439,12 +785,13 @@ function renderMap(){
   gIns.selectAll('path.c').attr('class',cls);
   const small=view==='world'?curFeats.filter(f=>D[f.key]&&f.a<60):[];
   gDot.selectAll('circle').data(small,f=>f.key).join('circle').attr('class',f=>'dot '+D[f.key]).attr('cx',f=>f.cen[0]).attr('cy',f=>f.cen[1]);
-  const sp=view==='prov'?SPOTS.filter(s=>s.p===prov):[];
+  const sp=mapSpots();
   for(const s of sp)s._p=proj([s.lon,s.lat])||[0,0];
   gSpot.selectAll('g.spot').data(sp,d=>d.id).join(en=>{const g=en.append('g');g.append('circle').attr('class','hit').attr('r',14);g.append('circle').attr('class','r').attr('r',6.5);g.append('circle').attr('class','d').attr('r',2.2);flagInto(g);return g;})
-    .attr('class',d=>'spot'+(marks[d.id]?' '+marks[d.id].s:'')+(sel&&sel.t==='s'&&sel.id===d.id?' sel':'')).attr('data-id',d=>d.id);
+    .attr('class',d=>'spot'+(D[d.id]?' '+D[d.id]:'')+(sel&&sel.t==='s'&&sel.id===d.id?' sel':'')).attr('data-id',d=>d.id);
   gSpot.selectAll('g.spot.sel').raise();gSpot.selectAll('g.spot.been').raise();
-  FLAGS=view==='china'?cityFlags():[];
+  FLAGS=view==='china'?cityFlags():view==='country'
+    ?countries[country].regions.flatMap(r=>r.places).filter(c=>D[c.id]==='been'):[];
   for(const d of FLAGS)d._p=proj([d.lon,d.lat])||[0,0];
   gFlag.selectAll('g.flag').data(FLAGS,d=>d.id).join(en=>{const g=en.append('g').attr('class','flag');g.append('rect').attr('class','hit').attr('x',-6).attr('y',-24).attr('width',22).attr('height',28);flagInto(g);return g;})
     .attr('data-id',d=>d.id);
@@ -455,7 +802,7 @@ function renderMap(){
     .select('text').text(d=>d.name);
   gPin.selectAll('g.pin.sel').raise();
   gLbl.selectAll('text.a').classed('on',d=>D[d.key]==='been');
-  scaleDeps();
+  scaleDeps();if(country||atlasView())placeLabels();
 }
 function flagInto(g){
   // 旗杆底部正好落在地点中心的小圆点上
@@ -494,7 +841,11 @@ function focusPoint(lon,lat,s,minK){
 }
 // 定位景点时放大到约 0.4 经度宽（城区街道尺度），市区里挨得很近的景点也能分开
 function cityK(lon,lat){const a=proj([lon,lat]),b=proj([lon+0.1,lat]);if(!a||!b)return 6;const px=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return Math.max(2,Math.min(48,W/(px*4)));}
-const focusSpot=id=>{const s=SPOT[id];if(s)focusPoint(s.lon,s.lat,{t:'s',id},view==='prov'?cityK(s.lon,s.lat):6);};
+function focusSpot(id){
+  const s=SPOT[id]||intl[id];if(!s)return;
+  if(view==='region')setLayer(!!s.spots);
+  focusPoint(s.lon,s.lat,{t:'s',id},cityK(s.lon,s.lat));
+}
 const focusPin=id=>{const d=pins[id];if(d)focusPoint(d.lon,d.lat,{t:'p',id},view==='world'?4:2);};
 function scrollToMap(){const r=fig.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)fig.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}
 
@@ -503,7 +854,13 @@ svg.on('click',e=>{
   if(!curFeats.length)return;
   lastPt=d3.pointer(e,fig);
   const t=e.target,pg=t.closest&&t.closest('g.pin'),sg=t.closest&&t.closest('g.spot'),fg=t.closest&&t.closest('g.flag');
-  if(fg&&fg.__data__){const d=fg.__data__;if(d.id===d.prov)nav('#p-'+d.prov);else goThen('#p-'+d.prov,()=>focusArea(d.id));return;}
+  const point=t.closest?.('.atlas-point')?.__data__;
+  if(point&&mode!=='pin'){
+    if((mode==='been'||mode==='want')&&!ro&&!point.locate)brushKey(point.id);
+    else visitCity(point);
+    return;
+  }
+  if(fg&&fg.__data__){const d=fg.__data__;if(!ro&&(mode==='been'||mode==='want')){brushKey(d.id);return;}if(intl[d.id]){openIntl(d.id);return;}if(d.id===d.prov)nav('#p-'+d.prov);else goThen('#p-'+d.prov,()=>focusArea(d.id));return;}
   if(pg){const id=pg.getAttribute('data-id');if(id!=='__new')openSel({t:'p',id});return;}
   if(sg){const id=sg.getAttribute('data-id');if((mode==='been'||mode==='want')&&!ro)brushKey(id);else openSel({t:'s',id});return;}
   if(mode==='pin'&&!ro){
@@ -525,12 +882,14 @@ svg.on('click',e=>{
 svg.on('pointermove',e=>{
   if(e.pointerType!=='mouse')return;
   const t=e.target;let txt='';
-  if(t.classList&&(t.classList.contains('c')||t.classList.contains('dot'))){const f=t.__data__;txt=f.name+(D[f.key]?' · '+SN[D[f.key]]:'')+(f.drill&&mode==='view'?' · 点击进入':'');}
+  const point=t.closest?.('.atlas-point')?.__data__;
+  if(point)txt=pointInfo(point);
+  else if(t.classList&&(t.classList.contains('c')||t.classList.contains('dot'))){const f=t.__data__;txt=f.name+(D[f.key]?' · '+SN[D[f.key]]:'')+(f.drill&&mode==='view'?' · 点击进入':'');}
   else{
     const sg=t.closest&&t.closest('g.spot'),pg=t.closest&&t.closest('g.pin');
     const fg=t.closest&&t.closest('g.flag');
     if(fg&&fg.__data__)txt=fg.__data__.n+' · 去过 · 点击查看';
-    else if(sg&&sg.__data__){const s=sg.__data__;txt=s.n+(marks[s.id]?' · '+SN[marks[s.id].s]:'');}
+    else if(sg&&sg.__data__){const s=sg.__data__;txt=s.n+(D[s.id]?' · '+SN[D[s.id]]:'');}
     else if(pg&&pg.__data__&&pg.__data__.id!=='__new')txt=pg.__data__.name+' · '+SN[pg.__data__.s];
   }
   if(!txt){tip.hidden=true;return;}
@@ -554,7 +913,9 @@ const fields=m=>`<label class="fl">${m.s==='want'?'打算什么时候去':'什�
 const roBody=m=>m?`<p class="rs ${m.s}">${SN[m.s]}${m.date?' · '+esc(m.date):''}</p>${m.note?`<p class="cm">${esc(m.note)}</p>`:''}`:'<p class="cm">还没有标记</p>';
 const fmtLL=d=>`${Math.abs(d.lat).toFixed(2)}°${d.lat>=0?'N':'S'}  ${Math.abs(d.lon).toFixed(2)}°${d.lon>=0?'E':'W'}`;
 function autoNote(k){
-  if(marks[k]||!D[k])return '';
+  if(!D[k]||marks[k]?.s===D[k])return '';
+  if(marks[k]&&(intl[k]||countries[k]))return '<p class="cm">已保留你的「想去」记录。因为有去过的地点，地图上显示为「去过」。</p>';
+  if(marks[k])return '';
   const ks=kids(k).filter(x=>x[1]===D[k]);if(!ks.length)return '';
   return `<p class="cm">已自动${D[k]==='been'?'点亮':'标为想去'}，因为：${esc(ks.slice(0,3).map(x=>x[0]).join('、'))}${ks.length>3?` 等 ${ks.length} 处`:''}</p>`;
 }
@@ -566,7 +927,13 @@ function markCard(k,nm,sub){
 function selKey(){return sel?(sel.t==='a'?sel.k:sel.t==='s'?sel.id:null):null;}
 function cardHTML(){
   if(!sel)return '';
-  if(sel.t==='a'){const f=AREA[sel.k];return f?markCard(sel.k,f.name,f.sub):'';}
+  if(sel.t==='a'){
+    const f=AREA[sel.k];if(!f)return '';
+    const names=view==='world'&&capitals[f.wk]?.map(c=>c.n).join('、');
+    return markCard(sel.k,f.name,names?f.sub+' · 首都 '+names:f.sub);
+  }
+  if(sel.t==='s'&&countries[sel.id])return markCard(sel.id,nameOf(sel.id),'国家足迹');
+  if(sel.t==='s'&&intl[sel.id]){const x=intl[sel.id];return markCard(x.id,x.n,intlSub(x));}
   if(sel.t==='s'){const s=SPOT[sel.id];return s?markCard(s.id,s.n,`${gradeText(s)} · ${short(NAMES[s.c]||'')} · ${short(NAMES[s.p]||'')}`):'';}
   if(sel.t==='p'){
     const d=pins[sel.id];if(!d)return '';
@@ -596,7 +963,7 @@ cardEl.addEventListener('click',e=>{
     if(k){
       const prev=marks[k];
       if(!s){if(prev){setMark(k,null);toast(`已取消 ${nameOf(k)} 的标记`,()=>setMark(k,prev));}}
-      else setMark(k,Object.assign({date:'',note:''},prev||{},{s,t:prev?prev.t:Date.now()}));
+      else setMark(k,Object.assign({date:'',note:''},prev||{},{s,t:Date.now()}));
     }else if(sel.t==='p'&&pins[sel.id])setPin(sel.id,Object.assign({},pins[sel.id],{s}));
     showCard(lastPt);
   }
@@ -606,8 +973,8 @@ cardEl.addEventListener('click',e=>{
 cardEl.addEventListener('change',e=>{
   const f=e.target.dataset&&e.target.dataset.f;if(!f||f==='newname'||!sel||ro)return;
   let v=e.target.value.trim();const k=selKey();
-  if(k){const m=marks[k];if(m&&m[f]!==v)setMark(k,Object.assign({},m,{[f]:v}));}
-  else if(sel.t==='p'){const d=pins[sel.id];if(!d)return;if(f==='name'){v=v||'未命名地点';cardEl.querySelector('.ch b').textContent=v;}if(d[f]!==v)setPin(sel.id,Object.assign({},d,{[f]:v}));}
+  if(k){const m=marks[k];if(m&&m[f]!==v)setMark(k,Object.assign({},m,{[f]:v,t:Date.now()}));}
+  else if(sel.t==='p'){const d=pins[sel.id];if(!d)return;if(f==='name'){v=v||'未命名地点';cardEl.querySelector('.ch b').textContent=v;}if(d[f]!==v)setPin(sel.id,Object.assign({},d,{[f]:v,t:Date.now()}));}
 });
 cardEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.f==='newname'){e.preventDefault();createPin(e.target.value,'been');}});
 function createPin(name,s){
@@ -630,6 +997,13 @@ function renderStats(){
     el.innerHTML=stat(been.length,'去过的国家和地区','been')+stat(nw,'想去的国家和地区','want')
       +stat((pct===0?'0':pct<0.1?'&lt;0.1':pct<10?pct.toFixed(1):Math.round(pct))+'%','点亮的世界陆地面积')
       +stat(`${cs.size}<small>/7</small>`,'踏足的大洲','',`<div class="cts">${ORDER.map(c=>`<span class="${cs.has(c)?'on':''}">${CTS[c]}</span>`).join('')}</div>`);
+  }else if(country){
+    const rs=view==='region'?[intl[prov]]:countries[country].regions;
+    const cities=rs.flatMap(r=>r.places),spots=cities.flatMap(c=>c.spots);
+    const count=(list,s='been')=>list.filter(x=>D[x.id]===s).length;
+    const ratio=list=>`${count(list)}<small>/${list.length}</small>`;
+    el.innerHTML=(view==='country'?stat(ratio(rs),'去过的地区','been'):stat(SN[D[prov]]||'—','这个地区',D[prov]))
+      +stat(ratio(cities),'去过的城市或片区','been')+stat(ratio(spots),'打卡的景点')+stat(count(spots,'want'),'想去的景点','want');
   }else if(view==='china'){
     const pk=CHINA.feats.map(f=>f.key);
     const pb=pk.filter(k=>D[k]==='been').length,pw=pk.filter(k=>D[k]==='want').length;
@@ -647,20 +1021,35 @@ function renderStats(){
 }
 function renderCrumbs(){
   const c=$('#crumbs');
-  if(view==='world')c.innerHTML='<b>世界</b><a href="#china">进入中国地图 ›</a>';
+  if(view==='world'){
+    c.innerHTML='<b>世界</b><i>›</i>'+[['CN','中国'],...Object.entries(countries).map(([cc,co])=>[cc,co.n])]
+      .map(([cc,n])=>`<a class="atlas-link" href="${cc==='CN'?'#china':countryHash(cc)}"><i class="${D[cc]||''}"></i>${esc(n)}</a>`).join('');
+  }else if(country){
+    const n=esc(countries[country].n);
+    c.innerHTML='<a href="#world">世界</a><i>›</i>'+(view==='country'?`<b>${n}</b>`:`<a href="${countryHash(country)}">${n}</a><i>›</i><b>${esc(intl[prov].n)}</b>`);
+  }
   else if(view==='china')c.innerHTML='<a href="#world">世界</a><i>›</i><b>中国</b>';
   else c.innerHTML=`<a href="#world">世界</a><i>›</i><a href="#china">中国</a><i>›</i><b>${esc(NAMES[prov]||'')}</b>`;
   const ph=$('#ph');
+  if(country){
+    const id=prov||country,m=marks[id],derived=D[id]&&D[id]!==m?.s;
+    ph.hidden=false;
+    const status=D[id]?SN[D[id]]+(derived?'（自动）':''):'未标记';
+    ph.innerHTML=`<button class="btn" data-detail="${id}">${prov?'地区':'国家'}记录 · ${status} ›</button>`;
+    return;
+  }
   if(view!=='prov'){ph.hidden=true;ph.innerHTML='';return;}
   ph.hidden=false;
   const m=marks[prov],auto=!m&&D[prov]?`<span class="auto">已因城市或景点自动${D[prov]==='been'?'点亮':'标为想去'}</span>`:'';
   ph.innerHTML=ro?`<span class="lab">这个省：${D[prov]?SN[D[prov]]:'未标记'}</span>`:`<span class="lab">这个省</span>${seg([['been','去过'],['want','想去'],['','未标记']],m?m.s:'')}${auto}`;
 }
 $('#ph').addEventListener('click',e=>{
+  const detail=e.target.closest('[data-detail]');
+  if(detail){lastPt=[W/2,H/3];openSel({t:'s',id:detail.dataset.detail});scrollToMap();return;}
   const b=e.target.closest('button[data-act=s]');if(!b||view!=='prov'||!ready())return;
   const s=b.dataset.s,prev=marks[prov];
   if(!s){if(prev){setMark(prov,null);toast(`已取消 ${nameOf(prov)} 的标记`,()=>setMark(prov,prev));}}
-  else setMark(prov,Object.assign({date:'',note:''},prev||{},{s,t:prev?prev.t:Date.now()}));
+  else setMark(prov,Object.assign({date:'',note:''},prev||{},{s,t:Date.now()}));
 });
 const pinIcon=`<svg class="pi" viewBox="-9 -23 18 24" aria-hidden="true"><path d="${PIN}"/></svg>`;
 function chip(attr,name,meta,isPin){return `<li><button ${attr}>${isPin?pinIcon:''}<b>${esc(name)}</b>${meta?`<small>${esc(meta)}</small>`:''}</button></li>`;}
@@ -677,6 +1066,7 @@ function worldLists(){
     for(const f of fs){
       if(f.ct!==cur){if(cur)h+='</ul>';h+=`<h3>${CT[f.ct]||'其他'}</h3><ul class="chips">`;cur=f.ct;}
       if(f.wk==='CN'){const n=CHINA.feats.filter(p=>D[p.key]===s).length;h+=chip('data-go="#china"',f.name,n?`${n} 个省份 · 点开看`:'点开看省份');}
+      else if(countries[f.key])h+=chip(`data-go="${f.drill}"`,f.name,mmeta(marks[f.key])||'查看地区 ›');
       else h+=chip(`data-k="${esc(f.key)}"`,f.name,mmeta(marks[f.key]));
     }
     if(cur)h+='</ul>';
@@ -700,6 +1090,10 @@ function chinaLists(){
 const gradeText=s=>s.g==='5A'?'国家5A级景区':s.g==='拟5A'?'拟评5A景区（2026年11月公示）':'景点';
 const badge=s=>s.g?`<em class="g5${s.g==='5A'?'':' p'}" title="${s.g==='5A'?'国家5A级旅游景区':'拟评5A（2026年11月公示）'}">${s.g}</em>`:'';
 let spotFilter='all';
+function spotRow(s){
+  const st=marks[s.id]?.s||'';
+  return `<li data-id="${esc(s.id)}"><button class="nm" data-spot="${esc(s.id)}"><i class="${st}"></i><span>${esc(s.n)}</span>${badge(s)}</button><span class="tg edit"><button data-ss="been" aria-pressed="${st==='been'}">去过</button><button data-ss="want" aria-pressed="${st==='want'}">想去</button></span></li>`;
+}
 function provLists(){
   const pn=NAMES[prov]||'';
   const ps=SPOTS.filter(s=>s.p===prov);
@@ -714,10 +1108,7 @@ function provLists(){
   for(const [c,list] of gs){
     const nb=list.filter(s=>marks[s.id]&&marks[s.id].s==='been').length;
     h+=`<div class="grp"><h3><span>${esc(c===prov?short(pn):short(NAMES[c]||''))}</span><small>${nb}/${list.length}</small></h3><ul class="spl">`;
-    for(const s of list){
-      const st=marks[s.id]?marks[s.id].s:'';
-      h+=`<li data-id="${esc(s.id)}"><button class="nm" data-spot="${esc(s.id)}"><i class="${st}"></i><span>${esc(s.n)}</span>${badge(s)}</button><span class="tg edit"><button data-ss="been" aria-pressed="${st==='been'}">去过</button><button data-ss="want" aria-pressed="${st==='want'}">想去</button></span></li>`;
-    }
+    for(const s of list)h+=spotRow(s);
     h+='</ul></div>';
   }
   h+='</div></div>';
@@ -733,64 +1124,138 @@ function provLists(){
   }).join('')+'</div>';
   return h;
 }
+function intlLists(){
+  const co=countries[country];
+  const state=id=>`<i class="state ${D[id]||''}"></i>`;
+  const filters=[['all','全部'],['been','去过'],['want','想去'],['todo','没去过的']];
+  const filterBar=`<div class="sf" role="group" aria-label="筛选足迹">${filters.map(([v,n])=>
+    `<button data-sf="${v}" aria-pressed="${spotFilter===v}">${n}</button>`).join('')}</div>`;
+  const match=x=>spotFilter==='all'||(spotFilter==='todo'?D[x.id]!=='been':D[x.id]===spotFilter);
+  const visited=list=>list.filter(x=>D[x.id]==='been').length;
+  let h='<div class="sec">';
+  if(view==='country'){
+    const rows=co.regions.filter(match);
+    h+=`<h2><span>${esc(co.n)} · ${esc(co.unit)}</span><span>${rows.length} / ${co.regions.length} 个地区</span></h2>${filterBar}`;
+    h+='<div class="grid regions">'+rows.map(r=>{
+      const spots=r.places.flatMap(c=>c.spots);
+      const preview=r.places.slice().sort((a,b)=>Number(!!b.role)-Number(!!a.role)||Number(!!b.major)-Number(!!a.major)).slice(0,3).map(c=>c.n).join('、');
+      return `<button class="region-link" data-go="${regionHash(r.id)}">
+        <b>${state(r.id)}${esc(r.n)}<span>›</span></b>
+        <span>${esc(preview)}${r.places.length>3?'…':''}</span>
+        <small>${visited(spots)} / ${spots.length} 个景点已打卡</small></button>`;
+    }).join('')+'</div>';
+    if(!rows.length)h+='<p class="empty">没有符合条件的地区。</p>';
+  }else{
+    const r=intl[prov];
+    h+=`<h2><span>景点打卡</span><span>${r.places.length} 个城市或片区 · ${regionPoints().length} 个景点</span></h2>
+      <p>点城市或片区名称查看足迹。也可以用「放地点」补充自己的目的地。</p>${filterBar}`;
+    const extra=r.places.filter(c=>!c.spots.length&&match(c));
+    if(extra.length)h+='<ul class="chips city-only">'+extra.map(c=>chip(`data-spot="${c.id}"`,c.n,SN[D[c.id]]||'')).join('')+'</ul>';
+    const groups=r.places.filter(c=>c.spots.length).map(c=>{
+      const list=c.spots.filter(match);
+      if(!list.length&&!match(c))return '';
+      return `<div class="grp"><h3><button data-spot="${c.id}">${state(c.id)}${esc(c.n)} ›</button>
+        <small>${visited(c.spots)}/${c.spots.length}</small></h3>
+        <ul class="spl">${list.map(spotRow).join('')}</ul></div>`;
+    }).join('');
+    h+=groups?`<div class="grid">${groups}</div>`:extra.length?'':'<p class="empty">没有符合条件的景点。</p>';
+  }
+  const pp=Object.entries(pins).filter(([,p])=>curFeats.some(f=>d3.geoContains(f,[p.lon,p.lat])));
+  if(pp.length)h+='<h3>自己放的地点</h3><ul class="chips">'+pp.map(([id,p])=>chip(`data-pin="${esc(id)}"`,p.name,SN[p.s],true)).join('')+'</ul>';
+  const src=country==='SG'?'<a href="https://data.gov.sg/datasets/d_bf4d24df9129d5a8ff8cf82e20959ee0/view">URA · Master Plan 2019 Region Boundary (No Sea)</a> · <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence</a>':'<a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">Natural Earth</a>';
+  return h+`<p class="source">地图数据来自 ${src}。边界经过简化，景点位置仅供旅行记录参考。</p></div>`;
+}
 function renderLists(){
   const L=$('#lists');if(!WORLD){L.innerHTML='';return;}
-  L.innerHTML=view==='world'?worldLists():view==='china'?chinaLists():provLists();
+  L.innerHTML=country?intlLists():view==='world'?worldLists():view==='china'?chinaLists():provLists();
 }
 $('#lists').addEventListener('click',e=>{
   const sf=e.target.closest('button[data-sf]');
   if(sf){spotFilter=sf.dataset.sf;renderLists();const nb=document.querySelector(`#lists button[data-sf="${spotFilter}"]`);if(nb)nb.focus({preventScroll:true});return;}
   const tg=e.target.closest('button[data-ss]');
   if(tg){
-    const id=tg.closest('li').dataset.id,s=tg.dataset.ss;if(!ready()||!SPOT[id])return;
+    const id=tg.closest('li').dataset.id,s=tg.dataset.ss;if(!ready()||!(SPOT[id]||intl[id]))return;
     const prev=marks[id];setMark(id,prev&&prev.s===s?null:Object.assign({date:'',note:''},prev||{},{s,t:Date.now()}));
+    if(selKey()===id)showCard(lastPt);
     const nb=document.querySelector(`#lists li[data-id="${id}"] button[data-ss="${s}"]`);if(nb)nb.focus({preventScroll:true});
     return;
   }
   const b=e.target.closest('button[data-go],button[data-k],button[data-spot],button[data-pin]');if(!b)return;
-  if(b.dataset.go)nav(b.dataset.go);else if(b.dataset.k)focusArea(b.dataset.k);else if(b.dataset.spot)focusSpot(b.dataset.spot);else focusPin(b.dataset.pin);
+  if(b.dataset.go){nav(b.dataset.go);$('.nav').scrollIntoView({block:'start'});}else if(b.dataset.k)focusArea(b.dataset.k);else if(b.dataset.spot)focusSpot(b.dataset.spot);else focusPin(b.dataset.pin);
 });
 function renderAll(){
   derive();
-  if(sel&&((sel.t==='a'&&!AREA[sel.k])||(sel.t==='p'&&!pins[sel.id])||(sel.t==='s'&&!SPOT[sel.id]))){sel=null;cardEl.hidden=true;}
+  if(sel&&((sel.t==='a'&&!AREA[sel.k])||(sel.t==='p'&&!pins[sel.id])||(sel.t==='s'&&!SPOT[sel.id]&&!intl[sel.id]&&!countries[sel.id]))){sel=null;cardEl.hidden=true;}
   renderMap();renderStats();renderLists();renderCrumbs();
 }
 
 /* ---------- 路由 ---------- */
-const viewHash=()=>view==='world'?'#world':view==='china'?'#china':'#p-'+prov;
+const viewHash=()=>country?(prov?regionHash(prov):countryHash(country)):view==='world'?'#world':view==='china'?'#china':'#p-'+prov;
 function nav(h){if((location.hash||'#world')===h){if(viewHash()!==h)route();}else location.hash=h;}
-function goThen(h,fn){if(viewHash()===h&&(location.hash||'#world')===h){fn();return;}pendingFocus=fn;nav(h);}
+function goThen(h,fn){if(viewHash()===h&&(location.hash||'#world')===h){fn();return;}pendingFocus={h,fn};nav(h);}
 async function route(){
   if(!WORLD)return;
   const id=++routeId,h=location.hash.slice(1);
-  let v='world',p=null;
-  if(h==='china')v='china';
+  let v='world',p=null,cc=null;
+  const dest=/^country-([A-Z]{2})$/.exec(h),reg=/^region-([a-z0-9]+)$/.exec(h);
+  const region=reg&&intl['s-00-'+reg[1]];
+  if(dest&&countries[dest[1]]){v='country';cc=dest[1];}
+  else if(region?.kind==='地区'){v='region';p=region.id;cc=region.cc;}
+  else if(h==='china')v='china';
   else{const m=/^p-(\d{6})$/.exec(h);if(m&&m[1].endsWith('0000')&&NAMES[m[1]]){v='prov';p=m[1];}}
   let feats;
   const ld=$('#loading');
   try{
-    if(v==='world')feats=WORLD.feats;
+    if(cc){
+      if(!maps[cc]){ld.hidden=false;ld.textContent='正在打开'+countries[cc].n+'…';}
+      const all=await loadCountry(cc);
+      feats=p?all.filter(f=>f.key===p).map(f=>({...f,drill:null})):all;
+      if(!feats.length)throw new Error('missing region');
+    }else if(v==='world')feats=WORLD.feats;
     else if(v==='china')feats=CHINA.feats;
     else{if(!PROV[p]){ld.hidden=false;ld.textContent='正在打开'+short(NAMES[p])+'…';}feats=(await loadProv(p)).feats;}
-  }catch(e){ld.hidden=false;ld.textContent='这个省的地图没有加载出来，请刷新页面再试。';return;}
+  }catch(e){
+    if(id!==routeId)return;
+    pendingFocus=null;ld.hidden=true;
+    toast('地图没有加载出来，请重新进入或刷新页面。');
+    if(curFeats.length)history.replaceState(null,'',viewHash());
+    else{history.replaceState(null,'','#world');await route();}
+    return;
+  }
   if(id!==routeId)return;
   ld.hidden=true;
-  if(p!==prov)spotFilter='all';
+  if(p!==prov||cc!==country)spotFilter='all';
+  country=cc;svg.interrupt();preferRegions=false;$('#priority').setAttribute('aria-pressed','false');
+  showCities=false;$('#layers').hidden=v!=='region';updateLayer();
   view=v;prov=p;curFeats=feats;AREA={};for(const f of feats)AREA[f.key]=f;
   sel=null;cardEl.hidden=true;tip.hidden=true;
-  document.body.classList.remove('v-world','v-china','v-prov');document.body.classList.add('v-'+v);
+  document.body.classList.remove('v-world','v-china','v-prov','v-country','v-region');document.body.classList.add('v-'+v);
   gC.selectAll('path').data(curFeats,f=>f.key).join('path').order();
   gSpot.selectAll('*').remove();gFlag.selectAll('*').remove();gLbl.selectAll('*').remove();gDot.selectAll('*').remove();FLAGS=[];
   layout(true);renderAll();setMode(mode==='pin'||mode==='view'||!ro?mode:'view');
-  document.title=v==='world'?'我的世界足迹':v==='china'?'中国 · 我的世界足迹':short(NAMES[p])+' · 我的世界足迹';
-  if(pendingFocus){const f=pendingFocus;pendingFocus=null;f();}
+  document.title=cc?nameOf(p||cc)+' · 我的世界足迹':v==='world'?'我的世界足迹':v==='china'?'中国 · 我的世界足迹':short(NAMES[p])+' · 我的世界足迹';
+  if(pendingFocus){const f=pendingFocus;pendingFocus=null;if(f.h===viewHash())f.fn();}
 }
 
 /* ---------- 工具条 ---------- */
+function updateLayer(){
+  $('#layers').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.layer==='city')===showCities)));
+  $('.lg-spot').lastChild.textContent=showCities?'城市 / 片区':'景点';
+}
+function setLayer(cities){
+  if(showCities===cities)return;
+  showCities=cities;updateLayer();closeCard();buildLabels();scaleDeps();placeLabels();
+}
+$('#layers').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(b)setLayer(b.dataset.layer==='city');
+});
 function setMode(m){
   mode=ro?'view':m;
   document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mode)));
-  $('#hint').textContent=ro?'这是一张只读的足迹地图：点国家、省份、城市或景点看看。'+(SITE.api&&!envClaude?'有账号的话，点「登录编辑」就能一起修改。':''):HINTS[view][mode];
+  $('#hint').textContent=ro&&country?(view==='region'?'只读 · 点圆点或清单查看详情。':'只读 · 点地区查看城市和景点。'):ro?'这是一张只读的足迹地图：点国家、省份、城市或景点看看。'+(SITE.api&&!envClaude?'有账号的话，点「登录编辑」就能一起修改。':''):HINTS[view][mode];
+  if((mode==='view'||ro)&&atlasView()){
+    $('#hint').textContent=(ro?'只读 · ':'')+(view==='world'?'点国家或首都查看地图，放大显示更多地名。':'点城市名直接进入当地地图，放大可查看更多城市。');
+  }
   svg.attr('data-mode',mode);
   if(sel&&sel.t==='new'&&mode!=='pin')closeCard();
 }
@@ -804,10 +1269,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#loginDlg').
 let IDX=[];
 function buildIndex(){
   IDX=[];
-  for(const f of WORLD.feats){if(W2CN[f.wk])continue;IDX.push({ty:'国家',n:f.name,en:(f.properties.en||'').toLowerCase(),k:f.key,sub:f.properties.en,cn:f.wk==='CN'});}
+  for(const f of WORLD.feats){if(W2CN[f.wk])continue;IDX.push({ty:'国家',n:f.name,al:({AU:['澳洲'],KR:['南韩','korea'],MY:['大马'],SG:['狮城']})[f.key],en:(f.properties.en||'').toLowerCase(),k:f.key,sub:f.properties.en,cn:f.wk==='CN'});}
   for(const [a,n] of Object.entries(NAMES)){
     if(a.endsWith('0000'))IDX.push({ty:'省',n,k:a,sub:'中国'});
     else IDX.push({ty:/[区县]$/.test(n)?'区县':'市',n,k:a,sub:short(NAMES[a.slice(0,2)+'0000'])});
+  }
+  for(const x of Object.values(intl)){
+    IDX.push({ty:x.kind,n:x.n,k:x.id,sub:intlSub(x),en:x.en?.toLowerCase(),al:x.a?.map(a=>a.toLowerCase())});
+  }
+  for(const [cc,rows] of Object.entries(capitals)){
+    if(cc==='CN'||countries[cc])continue;
+    for(const city of rows)IDX.push({ty:'首都',n:city.n,en:city.en.toLowerCase(),k:cc,sub:nameOf(cc),city});
   }
   // 景点可以带搜索别名 a（如普达措 → 香格里拉），只用于搜索
   for(const s of SPOTS)IDX.push({ty:s.g==='5A'?'5A景点':'景点',n:s.n,al:Array.isArray(s.a)?s.a.map(a=>String(a).toLowerCase()):null,k:s.id,sub:short(NAMES[s.c]||'')+' · '+short(NAMES[s.p]||'')});
@@ -823,7 +1295,7 @@ q.addEventListener('input',()=>{
   if(!v||!IDX.length){sug.hidden=true;return;}
   const inName=x=>x.n.toLowerCase().includes(v)||(x.en&&x.en.includes(v));
   const viaAl=x=>!inName(x)&&x.al?x.al.find(a=>a.includes(v)):'';
-  const sc=x=>x.n===v?0:x.n.startsWith(v)||(x.en&&x.en.startsWith(v))||(x.al&&x.al.includes(v))?1:2;
+  const sc=x=>x.n.toLowerCase()===v?0:x.en===v||x.al?.includes(v)?0.5:x.n.startsWith(v)||(x.en&&x.en.startsWith(v))||(x.al&&x.al.includes(v))?1:2;
   // 只靠别名搜到的，在副标题前面写上别名，说明为什么出现
   hits=IDX.filter(x=>inName(x)||viaAl(x)).sort((a,b)=>sc(a)-sc(b)||a.n.length-b.n.length).slice(0,20)
     .map(x=>{const a=viaAl(x);return a?Object.assign({},x,{sub:a+' · '+x.sub}):x;});
@@ -838,10 +1310,12 @@ q.addEventListener('keydown',e=>{
 });
 sug.addEventListener('mousedown',e=>e.preventDefault());
 sug.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)pick(hits[+li.dataset.i]);});
-q.addEventListener('blur',()=>setTimeout(()=>{sug.hidden=true;},150));
+q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)sug.hidden=true;},150));
 function pick(x){
   sug.hidden=true;q.value='';q.blur();if(!x)return;
-  if(x.ty==='国家'){if(x.cn)nav('#china');else goThen('#world',()=>focusArea(x.k));}
+  if(x.city)goThen('#world',()=>focusPoint(x.city.lon,x.city.lat,{t:'a',k:x.k},6));
+  else if(intl[x.k]||countries[x.k])openIntl(x.k);
+  else if(x.ty==='国家'){if(x.cn)nav('#china');else goThen('#world',()=>focusArea(x.k));}
   else if(x.ty==='省')nav('#p-'+x.k);
   else if(x.ty==='景点'||x.ty==='5A景点'){const s=SPOT[x.k];if(s)goThen('#p-'+s.p,()=>focusSpot(x.k));}
   else goThen('#p-'+x.k.slice(0,2)+'0000',()=>focusArea(x.k));
@@ -969,12 +1443,16 @@ async function initStorage(){
   if(repo){const ab=$('#about');ab.innerHTML=`这是一张旅行足迹地图，金色和小红旗是去过的地方，蓝色斜纹是想去的地方。网页代码在 <a href="https://github.com/${esc(repo)}">github.com/${esc(repo)}</a>，你也可以复制一份，做自己的足迹地图。`;ab.hidden=false;}
   const cfg=ghReadCfg();
   if(cfg){
-    GH.cfg=cfg;backend='github';updGhBtn();
+    GH.cfg=cfg;updGhBtn();
     const cached=readLocal();if(cached){marks=cached.marks;pins=cached.pins;renderAll();}
     setSync('gh-loading');
-    try{const cur=await ghGet(cfg);GH.sha=cur.sha;marks=normMarks(cur.data&&cur.data.marks);pins=normPins(cur.data&&cur.data.pins);saveLocal();renderAll();setSync('gh-ok');}
+    try{
+      const cur=await ghGet(cfg);GH.sha=cur.sha;
+      if(cur.data){marks=normMarks(cur.data.marks);pins=normPins(cur.data.pins);saveLocal();renderAll();}
+      setSync('gh-ok');
+    }
     catch(e){setSync(e.status===401||e.status===403||e.status===404?'gh-auth':'gh-offline');}
-    return;
+    backend='github';updGhBtn();return;
   }
   // 之前在这个网址登录过：直接进入可编辑状态
   const sess=SITE.api?apiReadSess():null;let apiDown=false;
