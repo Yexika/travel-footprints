@@ -1,4 +1,4 @@
-/* 我的世界足迹 — v4.0 · 世界 → 国家 → 地区
+/* 我的世界足迹 — v4.0.1 · 世界 → 国家 → 地区
  * 数据保存：Claude 云端（在 Claude 里打开时）/ GitHub 仓库里的 footprints.json（主人用令牌，或别人登录后经服务器提交）/ 本机浏览器
  */
 (function(){
@@ -116,9 +116,16 @@ function intlSub(x){
 function openIntl(id){
   const x=intl[id];
   if(!x){nav(countryHash(id));return;}
-  if(x.kind==='地区'){nav(regionHash(id));return;}
+  if(x.kind==='地区'){
+    goThen(regionHash(id),()=>{
+      const only=x.places.length===1&&x.places[0];
+      if(only?.spots?.length&&only.n===x.n)showCitySpots(only);
+      else{setLayer(false);closeCard();resetMapView();}
+    });
+    return;
+  }
   const region=x.parents[x.parents.length-2];
-  goThen(regionHash(region),()=>focusSpot(id));
+  goThen(regionHash(region),()=>x.spots?.length?showCitySpots(x):focusSpot(id));
 }
 async function loadBase(){
   const [w,c,n,s,ct,catalog,worldCities]=await Promise.all([getJSON('data/world.json'),getJSON('data/china.json'),getJSON('data/names.json'),getJSON('data/spots.json'),getJSON('data/centers.json').catch(()=>({})),
@@ -738,7 +745,7 @@ function pathContains(key,x,y){
 function buildLabels(){
   LBL=[];prepareAtlas();
   if(view!=='world'){
-    for(const f of curFeats){if(!f.cen||!isFinite(f.cen[0]))continue;LBL.push({id:'a'+f.key,key:f.key,x:f.cen[0],y:f.cen[1],t:f.name,cls:'a',pri:f.a,w:f.name.length*13+6,h:16});}
+    if(view!=='region')for(const f of curFeats){if(!f.cen||!isFinite(f.cen[0]))continue;LBL.push({id:'a'+f.key,key:f.key,x:f.cen[0],y:f.cen[1],t:f.name,cls:'a',pri:f.a,w:f.name.length*13+6,h:16});}
     for(const s of mapSpots()){const p=proj([s.lon,s.lat]);if(!p)continue;LBL.push({id:s.id,x:p[0],y:p[1],dx:14,t:s.n,cls:'s',pri:s.g?2e12:1e12,w:s.n.length*13+6,h:16,st:true});}
   }
   gLbl.selectAll('text').data(LBL,d=>d.id).join('text').attr('class',d=>'lbl '+d.cls).attr('x',d=>d.dx||0).attr('y',4).text(d=>d.t);
@@ -843,8 +850,31 @@ function focusPoint(lon,lat,s,minK){
 function cityK(lon,lat){const a=proj([lon,lat]),b=proj([lon+0.1,lat]);if(!a||!b)return 6;const px=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return Math.max(2,Math.min(48,W/(px*4)));}
 function focusSpot(id){
   const s=SPOT[id]||intl[id];if(!s)return;
-  if(view==='region')setLayer(!!s.spots);
+  if(view==='region'){cityRecord.hidden=true;setLayer(!!s.spots);}
   focusPoint(s.lon,s.lat,{t:'s',id},cityK(s.lon,s.lat));
+}
+// 以景点的实际分布确定视野。城市中心可能离景点很远。
+const cityRecord=$('#cityRecord');
+function showCitySpots(city){
+  if(view!=='region'||!city.spots.length||!W)return;
+  setLayer(false);closeCard();
+  cityRecord.hidden=false;
+  cityRecord.dataset.city=city.id;
+  cityRecord.textContent=city.n+' · 城市记录 ›';
+  const pts=city.spots.map(s=>proj([s.lon,s.lat]));
+  const [x0,x1]=d3.extent(pts,p=>p[0]),[y0,y1]=d3.extent(pts,p=>p[1]);
+  const maxK=pts.length===1?cityK(city.lon,city.lat):zoom.scaleExtent()[1];
+  const fit=Math.min((W-124)/(x1-x0||1),(H-132)/(y1-y0||1));
+  const k=Math.max(1,Math.min(maxK,fit*(W<600?0.86:0.58)));
+  const t=d3.zoomIdentity.translate(W/2,H/2-14).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+  svg.interrupt();go(C(t));scrollToMap();
+}
+cityRecord.addEventListener('click',()=>{
+  lastPt=[W/2,H/3];openSel({t:'s',id:cityRecord.dataset.city});
+});
+function resetMapView(){
+  cityRecord.hidden=true;
+  svg.interrupt();go(d3.zoomIdentity);
 }
 const focusPin=id=>{const d=pins[id];if(d)focusPoint(d.lon,d.lat,{t:'p',id},view==='world'?4:2);};
 function scrollToMap(){const r=fig.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)fig.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}
@@ -933,7 +963,11 @@ function cardHTML(){
     return markCard(sel.k,f.name,names?f.sub+' · 首都 '+names:f.sub);
   }
   if(sel.t==='s'&&countries[sel.id])return markCard(sel.id,nameOf(sel.id),'国家足迹');
-  if(sel.t==='s'&&intl[sel.id]){const x=intl[sel.id];return markCard(x.id,x.n,intlSub(x));}
+  if(sel.t==='s'&&intl[sel.id]){
+    const x=intl[sel.id];
+    const link=x.spots?.length?`<button class="btn" data-act="spots">查看 ${x.spots.length} 个景点 ›</button>`:'';
+    return markCard(x.id,x.n,intlSub(x))+link;
+  }
   if(sel.t==='s'){const s=SPOT[sel.id];return s?markCard(s.id,s.n,`${gradeText(s)} · ${short(NAMES[s.c]||'')} · ${short(NAMES[s.p]||'')}`):'';}
   if(sel.t==='p'){
     const d=pins[sel.id];if(!d)return '';
@@ -957,6 +991,7 @@ function closeCard(){sel=null;cardEl.hidden=true;renderMap();}
 cardEl.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!sel)return;const a=b.dataset.act;
   if(a==='close'){closeCard();return;}
+  if(a==='spots'){showCitySpots(intl[sel.id]);return;}
   if(!ready())return;
   if(a==='s'){
     const s=b.dataset.s,k=selKey();
@@ -1226,8 +1261,8 @@ async function route(){
   ld.hidden=true;
   if(p!==prov||cc!==country)spotFilter='all';
   country=cc;svg.interrupt();preferRegions=false;$('#priority').setAttribute('aria-pressed','false');
-  showCities=false;$('#layers').hidden=v!=='region';updateLayer();
   view=v;prov=p;curFeats=feats;AREA={};for(const f of feats)AREA[f.key]=f;
+  showCities=false;cityRecord.hidden=true;$('#layers').hidden=v!=='region';updateLayer();
   sel=null;cardEl.hidden=true;tip.hidden=true;
   document.body.classList.remove('v-world','v-china','v-prov','v-country','v-region');document.body.classList.add('v-'+v);
   gC.selectAll('path').data(curFeats,f=>f.key).join('path').order();
@@ -1239,15 +1274,22 @@ async function route(){
 
 /* ---------- 工具条 ---------- */
 function updateLayer(){
+  if(view==='region'){
+    $('#layers [data-layer=spot]').textContent='景点 · '+regionPoints().length;
+    $('#layers [data-layer=city]').textContent='城市 / 片区 · '+intl[prov].places.length;
+  }
   $('#layers').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.layer==='city')===showCities)));
   $('.lg-spot').lastChild.textContent=showCities?'城市 / 片区':'景点';
 }
 function setLayer(cities){
   if(showCities===cities)return;
-  showCities=cities;updateLayer();closeCard();buildLabels();scaleDeps();placeLabels();
+  showCities=cities;cityRecord.hidden=true;updateLayer();closeCard();buildLabels();scaleDeps();placeLabels();
 }
 $('#layers').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(b)setLayer(b.dataset.layer==='city');
+  const b=e.target.closest('button');if(!b)return;
+  const city=sel?.t==='s'&&intl[sel.id];
+  if(b.dataset.layer==='spot'&&city?.spots?.length){showCitySpots(city);return;}
+  setLayer(b.dataset.layer==='city');closeCard();resetMapView();
 });
 function setMode(m){
   mode=ro?'view':m;
@@ -1262,7 +1304,7 @@ function setMode(m){
 document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('#zin').addEventListener('click',()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1.6));
 $('#zout').addEventListener('click',()=>svg.transition().duration(reduce?0:300).call(zoom.scaleBy,1/1.6));
-$('#zre').addEventListener('click',()=>{go(d3.zoomIdentity);closeCard();});
+$('#zre').addEventListener('click',()=>{resetMapView();closeCard();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#loginDlg').hidden)$('#loginDlg').hidden=true;else if(!$('#ghDlg').hidden)$('#ghDlg').hidden=true;else if(!cardEl.hidden)closeCard();}});
 
 /* ---------- 搜索（国家、省、市、景点） ---------- */

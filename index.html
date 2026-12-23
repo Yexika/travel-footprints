@@ -45,6 +45,7 @@
       <button type="button" id="priority" aria-pressed="false">地区名优先</button>
       <select id="cityJump" aria-label="按城市名进入地图"></select>
     </div>
+    <button class="btn" id="cityRecord" type="button" hidden></button>
     <div class="sf" id="layers" role="group" aria-label="地图显示" hidden>
       <button data-layer="city">城市 / 片区</button><button data-layer="spot" aria-pressed="true">景点</button>
     </div>
@@ -89,11 +90,11 @@
     <p class="sync" id="sync" data-s="init">正在读取足迹…</p>
     <button class="btn" id="ghBtn" hidden>连接 GitHub</button>
     <p class="about" id="about" hidden></p>
-    <small class="version">我的世界足迹 · v4.0</small>
+    <small class="version">我的世界足迹 · v4.0.1</small>
   </div>
   <details class="bk">
     <summary>备份与恢复</summary>
-    <p>把全部标记复制成一段文字存起来；需要时粘贴回来导入，会和现有标记合并。</p>
+    <p>复制全部标记作为备份。导入时，同一地点的记录会以备份为准，其他记录保留。更新网页无需导入备份。</p>
     <div class="row"><button class="btn" id="bCopy">复制备份</button><button class="btn danger edit" id="bClear">清空所有标记</button></div>
     <textarea id="bTxt" class="edit" rows="3" placeholder="把备份文字粘贴到这里"></textarea>
     <div class="row edit"><button class="btn" id="bImp">导入备份</button></div>
@@ -143,6 +144,6 @@
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="app.js?v=4.0-cities"></script>
+<script src="app.js?v=4.0.1"></script>
 </body>
 </html>
