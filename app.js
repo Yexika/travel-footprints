@@ -1,4 +1,4 @@
-/* 我的世界足迹 — v4.0.1 · 世界 → 国家 → 地区
+/* 我的世界足迹 — v4.2 · 世界 → 国家 → 地区
  * 数据保存：Claude 云端（在 Claude 里打开时）/ GitHub 仓库里的 footprints.json（主人用令牌，或别人登录后经服务器提交）/ 本机浏览器
  */
 (function(){
@@ -93,7 +93,7 @@ function registerIntl(catalog){
 }
 async function loadCountry(cc){
   if(maps[cc])return maps[cc];
-  const t=await getJSON(`data/intl/${cc}.json?v=4.0`);
+  const t=await getJSON(`data/intl/${cc}.json?v=4.2`);
   const feats=topojson.feature(t,t.objects.regions).features.map(f=>{
     const r=intl[f.properties.id];
     prep(f,r.id,r.n,r.en+' · '+countries[cc].n);
@@ -129,7 +129,7 @@ function openIntl(id){
 }
 async function loadBase(){
   const [w,c,n,s,ct,catalog,worldCities]=await Promise.all([getJSON('data/world.json'),getJSON('data/china.json'),getJSON('data/names.json'),getJSON('data/spots.json'),getJSON('data/centers.json').catch(()=>({})),
-    getJSON('data/intl/catalog.json?v=4.0-cities').catch(()=>null),
+    getJSON('data/intl/catalog.json?v=4.2').catch(()=>null),
     getJSON('data/intl/capitals.json?v=4.0-cities').catch(()=>null)]);
   if(worldCities)capitals=worldCities;
   else toast('首都数据暂时无法加载，请刷新重试。');
@@ -463,24 +463,28 @@ function layout(force){
     }
     TE=[[0,0],[W,h]];
   }else{
-    proj=d3.geoMercator();path.projection(proj);
+    proj=d3.geoMercator();
+    // 日期变更线穿过斐济群岛。将投影的切缝移到地图背面，保留真实经度。
+    if(country==='FJ'||country==='NZ')proj.rotate([-178,0]);
+    path.projection(proj);
     h=Math.round(W<600?Math.max(340,Math.min(W*0.95,vh*0.62)):Math.max(320,Math.min(W*0.68,vh*0.76)));
-    if(view==='country'&&W<600&&['JP','KR'].includes(country))h=Math.max(h,Math.round(Math.min(W*1.42,vh*.61)));
+    if(view==='country'&&W<600&&['JP','KR','GB','NO','FI','SE','NZ','IT','PT'].includes(country))h=Math.max(h,Math.round(Math.min(W*1.42,vh*.61)));
     const fitF=curFeats.filter(f=>f.key!=='460300');
     // 远离主城的岛屿仍可平移到达。初始范围同时包含近海景点和城市。
     const extent={type:'FeatureCollection',features:curFeats.slice()};
     if(country){
-      const places=view==='region'?intl[prov].places:countries[country].regions.flatMap(r=>r.places);
+      const primary=curFeats.filter(f=>view==='region'||!intl[f.key].remote);
+      const places=primary.flatMap(f=>intl[f.key].places);
       const points={type:'Feature',geometry:{type:'MultiPoint',coordinates:[...places,...places.flatMap(c=>c.spots)].map(p=>[p.lon,p.lat])}};
       extent.features.push(points);
-      const main=curFeats.map(f=>['s-00-jp13','s-00-autas','s-00-aunsw'].includes(f.key)?{...f,geometry:f.main.geometry||f.main}:f);
+      const main=primary.map(f=>['s-00-jp13','s-00-autas','s-00-aunsw','s-00-fjw'].includes(f.key)?{...f,geometry:f.main.geometry||f.main}:f);
       proj.fitExtent([[24,30],[W-28,h-(W<600?82:54)]],{type:'FeatureCollection',features:[...main,points]});
     }else proj.fitExtent([[24,24],[W-24,h-24]],{type:'FeatureCollection',features:fitF.length?fitF:curFeats});
     const b=path.bounds(extent);
     TE=[[Math.min(0,b[0][0]-40),Math.min(0,b[0][1]-40)],[Math.max(W,b[1][0]+40),Math.max(h,b[1][1]+40)]];
   }
   H=h;fig.style.height=H+'px';svg.attr('width',W).attr('height',H);
-  zoom.extent([[0,0],[W,H]]).translateExtent(TE).scaleExtent([minK,view==='world'?96:view==='prov'||country?64:32]);
+  zoom.extent([[0,0],[W,H]]).translateExtent(TE).scaleExtent([minK,view==='world'?96:view==='region'?256:view==='prov'||country?64:32]);
   gBg.selectAll('*').remove();
   if(view==='world'){gBg.append('path').attr('class','sea').attr('d',path(sphere));gBg.append('path').attr('class','grat').attr('d',path(grat));}
   gC.selectAll('path').attr('d',path);
@@ -517,10 +521,12 @@ $('#priority').addEventListener('click',()=>{
 const cnMajor=new Set('上海 重庆 天津 深圳 杭州 苏州 厦门 青岛 大连 宁波 东莞 佛山 无锡 珠海 三亚 桂林 丽江 大理州 西双版纳州 张家界 泉州 温州 南通 徐州 洛阳 烟台 唐山 汕头 常州 绍兴 金华 嘉兴 中山 惠州 潍坊 临沂 台州 扬州 南阳 保定 包头 鄂尔多斯 宜昌 襄阳 柳州 北海 遵义 喀什 敦煌 酒泉 秦皇岛 大同 齐齐哈尔 吉林 威海 海东 香港 澳门'.split(' '));
 const hubs='北京 吉隆坡 东京 首尔 新加坡 堪培拉 大阪 京都 名古屋 札幌 福冈市 横滨 广岛市 仙台 那霸 神户 上海 广州 深圳 杭州 成都 重庆 武汉 南京 香港 西安 昆明 釜山 仁川 济州市 大邱 大田 光州 乔治市 亚庇 新山 古晋 马六甲市 怡保 悉尼 墨尔本 布里斯班 珀斯 凯恩斯 阿德莱德 达尔文 霍巴特 黄金海岸 兀兰 樟宜 裕廊 圣淘沙'.split(' ');
 const worldKey='CN JP KR MY SG AU US CA RU IN GB FR DE IT BR EG ZA TH ID NZ MX AR SA ES TR VN'.split(' ');
+const travelHubs=new Set('伊斯坦布尔 安塔利亚 格雷梅 伊兹密尔 费特希耶 萨尔茨堡 因斯布鲁克 哈尔施塔特 布鲁日 安特卫普 根特 奥胡斯 欧登塞 慕尼黑 法兰克福 汉堡 科隆 海德堡 里昂 马赛 尼斯 波尔多 罗瓦涅米 图尔库 鹿特丹 海牙 羊角村 布尔诺 捷克克鲁姆洛夫 特罗姆瑟 卑尔根 特隆赫姆 罗弗敦群岛 波尔图 法鲁 哥德堡 马尔莫 基律纳 苏黎世 日内瓦 因特拉肯 卢塞恩 采尔马特 巴塞罗那 塞维利亚 格拉纳达 瓦伦西亚 圣托里尼 塞萨洛尼基 米兰 佛罗伦萨 威尼斯 那不勒斯 爱丁堡 曼彻斯特 贝尔法斯特 加的夫 牛津 剑桥 楠迪 奥克兰 皇后镇 基督城 罗托鲁瓦'.split(' '));
 function cityPriority(d){
   const i=hubs.indexOf(d.n);
   if(d.role==='capital')return 300;
   if(i>=0)return 200-i;
+  if(travelHubs.has(d.n))return 115;
   return d.major&&d.role==='seat'?93:d.role==='seat'?85:d.major?75:10;
 }
 function chinaPoints(){
@@ -850,18 +856,47 @@ function focusPoint(lon,lat,s,minK){
 function cityK(lon,lat){const a=proj([lon,lat]),b=proj([lon+0.1,lat]);if(!a||!b)return 6;const px=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return Math.max(2,Math.min(48,W/(px*4)));}
 function focusSpot(id){
   const s=SPOT[id]||intl[id];if(!s)return;
-  if(view==='region'){cityRecord.hidden=true;setLayer(!!s.spots);}
+  if(view==='region'){
+    if(cityRecord.dataset.city!==s.parents[0])cityRecord.hidden=true;
+    setLayer(!!s.spots);
+  }
   focusPoint(s.lon,s.lat,{t:'s',id},cityK(s.lon,s.lat));
 }
 // 以景点的实际分布确定视野。城市中心可能离景点很远。
-const cityRecord=$('#cityRecord');
+const cityRecord=$('#cityRecord'),spotJump=$('#spotJump');
+spotJump.addEventListener('change',()=>{
+  const id=spotJump.value;
+  spotJump.value='';
+  if(id)focusSpot(id);
+});
+function updateSpotJump(){
+  const n=regionPoints().length;
+  spotJump.hidden=showCities||n<6;
+  spotJump.replaceChildren();
+  if(spotJump.hidden)return;
+  spotJump.add(new Option('定位景点（'+n+'）',''));
+  for(const city of intl[prov].places){
+    if(!city.spots.length)continue;
+    const group=document.createElement('optgroup');
+    group.label=city.n;
+    for(const s of city.spots)group.append(new Option(s.n,s.id));
+    spotJump.append(group);
+  }
+}
 function showCitySpots(city){
   if(view!=='region'||!city.spots.length||!W)return;
   setLayer(false);closeCard();
   cityRecord.hidden=false;
   cityRecord.dataset.city=city.id;
   cityRecord.textContent=city.n+' · 城市记录 ›';
-  const pts=city.spots.map(s=>proj([s.lon,s.lat]));
+  let pts=city.spots.map(s=>proj([s.lon,s.lat]));
+  // 郊外景点会把市中心挤成一团。初次定位取市区范围，郊外点仍可从下拉框或清单直达。
+  if(pts.length>=7){
+    const dist=city.spots.map(s=>6371*d3.geoDistance([city.lon,city.lat],[s.lon,s.lat]));
+    const limit=Math.max(3,2*d3.median(dist));
+    const center=pts.filter((_,i)=>dist[i]<=limit);
+    if(center.length>=5)pts=center;
+  }
   const [x0,x1]=d3.extent(pts,p=>p[0]),[y0,y1]=d3.extent(pts,p=>p[1]);
   const maxK=pts.length===1?cityK(city.lon,city.lat):zoom.scaleExtent()[1];
   const fit=Math.min((W-124)/(x1-x0||1),(H-132)/(y1-y0||1));
@@ -1054,11 +1089,23 @@ function renderStats(){
       +stat(`${sb}<small>/${ps.length}</small>`,'打卡的景点')+stat(sw,'想去的景点','want')+stat(pn,'自己放的地点');
   }
 }
+$('#crumbs').addEventListener('change',e=>{
+  if(e.target.id==='countryJump'&&countries[e.target.value])nav(countryHash(e.target.value));
+});
 function renderCrumbs(){
   const c=$('#crumbs');
   if(view==='world'){
-    c.innerHTML='<b>世界</b><i>›</i>'+[['CN','中国'],...Object.entries(countries).map(([cc,co])=>[cc,co.n])]
+    const quick=['MY','SG','KR','JP','AU'].filter(k=>countries[k]);
+    const more=Object.keys(countries).filter(k=>!quick.includes(k));
+    const groups=[['亚洲',['TR']],['欧洲',more.filter(k=>!['TR','NZ','FJ'].includes(k))],['大洋洲',['NZ','FJ']]];
+    const menu=groups.map(([label,codes])=>{
+      const options=codes.filter(k=>countries[k]).sort((a,b)=>countries[a].n.localeCompare(countries[b].n,'zh-CN'))
+        .map(k=>`<option value="${k}">${esc(countries[k].n)}</option>`).join('');
+      return options?`<optgroup label="${label}">${options}</optgroup>`:'';
+    }).join('');
+    c.innerHTML='<b>世界</b><i>›</i>'+[['CN','中国'],...quick.map(k=>[k,countries[k].n])]
       .map(([cc,n])=>`<a class="atlas-link" href="${cc==='CN'?'#china':countryHash(cc)}"><i class="${D[cc]||''}"></i>${esc(n)}</a>`).join('');
+    if(menu)c.insertAdjacentHTML('beforeend',`<select id="countryJump" aria-label="更多国家地图"><option value="">更多国家（${more.length}）</option>${menu}</select>`);
   }else if(country){
     const n=esc(countries[country].n);
     c.innerHTML='<a href="#world">世界</a><i>›</i>'+(view==='country'?`<b>${n}</b>`:`<a href="${countryHash(country)}">${n}</a><i>›</i><b>${esc(intl[prov].n)}</b>`);
@@ -1101,7 +1148,7 @@ function worldLists(){
     for(const f of fs){
       if(f.ct!==cur){if(cur)h+='</ul>';h+=`<h3>${CT[f.ct]||'其他'}</h3><ul class="chips">`;cur=f.ct;}
       if(f.wk==='CN'){const n=CHINA.feats.filter(p=>D[p.key]===s).length;h+=chip('data-go="#china"',f.name,n?`${n} 个省份 · 点开看`:'点开看省份');}
-      else if(countries[f.key])h+=chip(`data-go="${f.drill}"`,f.name,mmeta(marks[f.key])||'查看地区 ›');
+      else if(countries[f.key])h+=chip(`data-go="${f.drill}"`,f.name,[mmeta(marks[f.key]),'查看地区 ›'].filter(Boolean).join(' · '));
       else h+=chip(`data-k="${esc(f.key)}"`,f.name,mmeta(marks[f.key]));
     }
     if(cur)h+='</ul>';
@@ -1170,7 +1217,10 @@ function intlLists(){
   let h='<div class="sec">';
   if(view==='country'){
     const rows=co.regions.filter(match);
-    h+=`<h2><span>${esc(co.n)} · ${esc(co.unit)}</span><span>${rows.length} / ${co.regions.length} 个地区</span></h2>${filterBar}`;
+    const remote=co.regions.filter(r=>r.remote);
+    h+=`<h2><span>${esc(co.n)} · ${esc(co.unit)}</span><span>${rows.length} / ${co.regions.length} 个地区</span></h2>`;
+    if(remote.length)h+='<p>远离主图的地区可直接打开</p><ul class="chips">'+remote.map(r=>chip(`data-go="${regionHash(r.id)}"`,r.n,'›')).join('')+'</ul>';
+    h+=filterBar;
     h+='<div class="grid regions">'+rows.map(r=>{
       const spots=r.places.flatMap(c=>c.spots);
       const preview=r.places.slice().sort((a,b)=>Number(!!b.role)-Number(!!a.role)||Number(!!b.major)-Number(!!a.major)).slice(0,3).map(c=>c.n).join('、');
@@ -1198,7 +1248,8 @@ function intlLists(){
   const pp=Object.entries(pins).filter(([,p])=>curFeats.some(f=>d3.geoContains(f,[p.lon,p.lat])));
   if(pp.length)h+='<h3>自己放的地点</h3><ul class="chips">'+pp.map(([id,p])=>chip(`data-pin="${esc(id)}"`,p.name,SN[p.s],true)).join('')+'</ul>';
   const src=country==='SG'?'<a href="https://data.gov.sg/datasets/d_bf4d24df9129d5a8ff8cf82e20959ee0/view">URA · Master Plan 2019 Region Boundary (No Sea)</a> · <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence</a>':'<a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">Natural Earth</a>';
-  return h+`<p class="source">地图数据来自 ${src}。边界经过简化，景点位置仅供旅行记录参考。</p></div>`;
+  const guide=co.guides?.length?`<details class="guides"><summary>${esc(co.n)} · 攻略与游记</summary><ul>${co.guides.map(g=>`<li><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.platform)} · ${esc(g.label)} ↗</a></li>`).join('')}</ul></details>`:'';
+  return h+guide+`<p class="source">地图数据来自 ${src}、<a href="https://www.geonames.org/">GeoNames</a>。边界经过简化，景点位置仅供旅行记录参考。<a href="https://github.com/Yexika/travel-footprints/blob/main/docs/international-guides.md">选点与数据来源</a></p></div>`;
 }
 function renderLists(){
   const L=$('#lists');if(!WORLD){L.innerHTML='';return;}
@@ -1274,6 +1325,7 @@ async function route(){
 
 /* ---------- 工具条 ---------- */
 function updateLayer(){
+  updateSpotJump();
   if(view==='region'){
     $('#layers [data-layer=spot]').textContent='景点 · '+regionPoints().length;
     $('#layers [data-layer=city]').textContent='城市 / 片区 · '+intl[prov].places.length;
@@ -1297,6 +1349,7 @@ function setMode(m){
   $('#hint').textContent=ro&&country?(view==='region'?'只读 · 点圆点或清单查看详情。':'只读 · 点地区查看城市和景点。'):ro?'这是一张只读的足迹地图：点国家、省份、城市或景点看看。'+(SITE.api&&!envClaude?'有账号的话，点「登录编辑」就能一起修改。':''):HINTS[view][mode];
   if((mode==='view'||ro)&&atlasView()){
     $('#hint').textContent=(ro?'只读 · ':'')+(view==='world'?'点国家或首都查看地图，放大显示更多地名。':'点城市名直接进入当地地图，放大可查看更多城市。');
+    if(view==='country'&&countries[country].regions.some(r=>r.remote))$('#hint').textContent='点城市名看景点。远离主图的地区可从下方清单打开。';
   }
   svg.attr('data-mode',mode);
   if(sel&&sel.t==='new'&&mode!=='pin')closeCard();

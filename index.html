@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的世界足迹</title>
-<meta name="description" content="标记去过和想去的地方，探索中国、马来西亚、新加坡、韩国、日本和澳大利亚的城市与景点。">
+<meta name="description" content="标记去过和想去的地方，探索中国、法国、日本、澳大利亚等 25 个国家的城市与景点。">
 <meta property="og:title" content="我的世界足迹 · 旅行足迹地图">
-<meta property="og:description" content="标记去过和想去的地方，探索中国、马来西亚、新加坡、韩国、日本和澳大利亚的城市与景点。">
+<meta property="og:description" content="标记去过和想去的地方，探索中国、法国、日本、澳大利亚等 25 个国家的城市与景点。">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=4.0-cities">
+<link rel="stylesheet" href="style.css?v=4.2">
 </head>
 <body>
 <header class="wrap band top">
@@ -46,6 +46,7 @@
       <select id="cityJump" aria-label="按城市名进入地图"></select>
     </div>
     <button class="btn" id="cityRecord" type="button" hidden></button>
+    <select id="spotJump" aria-label="按景点名定位" hidden></select>
     <div class="sf" id="layers" role="group" aria-label="地图显示" hidden>
       <button data-layer="city">城市 / 片区</button><button data-layer="spot" aria-pressed="true">景点</button>
     </div>
@@ -90,7 +91,7 @@
     <p class="sync" id="sync" data-s="init">正在读取足迹…</p>
     <button class="btn" id="ghBtn" hidden>连接 GitHub</button>
     <p class="about" id="about" hidden></p>
-    <small class="version">我的世界足迹 · v4.0.1</small>
+    <small class="version">我的世界足迹 · v4.2</small>
   </div>
   <details class="bk">
     <summary>备份与恢复</summary>
@@ -144,6 +145,6 @@
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="app.js?v=4.0.1"></script>
+<script src="app.js?v=4.2"></script>
 </body>
 </html>
